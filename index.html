@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="fr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>L’Atelier des Verts</title><meta name="description" content="Jeu de cartes à collectionner des légendes de l’AS Saint-Étienne"><meta name="theme-color" content="#06120b"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier des Verts">
-<script>var CK="";try{CK=JSON.parse(localStorage.getItem("adv_save_createur2")||"{}").club||""}catch(e){}if(CK&&CK!="asse"&&/^[a-z0-9_-]+$/.test(CK))document.write('<script src="clubs/'+CK+'.js"><\/script>')</script>
+<script>window.__CE='';addEventListener('error',function(e){if(e&&e.filename&&/clubs\//.test(e.filename))window.__CE+=e.message+' (ligne '+e.lineno+') '});var CK="";try{CK=JSON.parse(localStorage.getItem("adv_save_createur2")||"{}").club||""}catch(e){}if(CK&&CK!="asse"&&/^[a-z0-9_-]+$/.test(CK))document.write('<script src="clubs/'+CK+'.js"><\/script>')</script>
 <style>
 :root{--bg:#06120b;--bg2:#10241a;--tx:#eef6ef;--mu:#8fae98;--gr:#17a24a;--go:#e0b73a;--bd:#24402f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 :root[data-theme=light]{--bg:#eef5ee;--bg2:#fff;--tx:#0b1a10;--mu:#4d6a56;--bd:#c4d8c9;color-scheme:light}
@@ -1124,6 +1124,7 @@ try{if(!localStorage.getItem(KEY+'_avant_clubs')&&Object.keys(S.cards||{}).lengt
 /* v4.0 : état propre à chaque club (cards, last, rec, fv, sl, pt). Les boosters (S.bx) et les pièces restent communs. */
 function swapS(k){try{if(!localStorage.getItem(KEY+'_avant_multi'))localStorage.setItem(KEY+'_avant_multi',JSON.stringify(S))}catch(e){}
 const CF=['cards','last','rec','fv','sl','pt'],o={};S.cs=S.cs||{};CF.forEach(f=>{o[f]=S[f];delete S[f]});S.cs[S.club||'asse']=o;const n=S.cs[k]||{};delete S.cs[k];CF.forEach(f=>{if(n[f]!==undefined)S[f]=n[f]});if(!S.cards)S.cards={};if(!S.last)S.last=[];S.club=k}
+if(typeof CK!='undefined'&&CK&&CK!='asse'&&!window.CLUBDATA)setTimeout(()=>alert('⚠️ Le fichier clubs/'+CK+'.js n’a pas pu être lu.\n\n'+(window.__CE?'Erreur : '+window.__CE:'Fichier introuvable ou vide.')+'\n\nTu es revenu sur l’ASSE, ta collection est intacte.'),900);
 {const cur=window.CLUBDATA?CLUBDATA.key:'asse';if(!S.club)S.club='asse';if(S.club!=cur)swapS(cur)}
 const CLUBNAMES={asse:'AS Saint-Étienne',test:'Club test (dev)'},CLUBLIST=['asse'].concat(location.search.includes('dev')?['test']:[]);
 const today=()=>new Date().toISOString().slice(0,10);
