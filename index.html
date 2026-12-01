@@ -1131,7 +1131,7 @@ CLOGO='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/20
 CARDS.forEach(c=>{BR[c.r].push(c.id);DC[c.dec].push(c)});
 const BX={classic:{n:'Booster Vert Classique',c:100,k:5,m:0,w:[66,24,7.5,1.8,.55,.1,.02],g:['#17a24a','#06441f']},geoffroy:{n:'Booster Geoffroy-Guichard',c:250,k:5,m:1,w:[40,34,17,6,2.3,.6,.1],g:['#0f6b34','#041a0d']},legends:{n:'Booster Légendes',c:600,k:5,m:3,w:[18,32,28,15,5.5,1.2,.3],g:['#8a1fd0','#240a42']},collector:{n:'Booster Collector',c:1200,k:6,m:4,w:[0,24,38,26,9.5,2,.5],g:['#d6a62a','#4a3208']},ultimate:{n:'Booster Ultimate',c:3000,k:6,m:5,w:[0,0,24,38,28,8,2],g:['#37d9f0','#0b2f4a']}};
 if(window.__SH){Object.values(BX).forEach(x=>{x.g=x.g.map(window.__SH)});const _pH=packH;packH=function(){return window.__SH(_pH.apply(this,arguments))}}
-const def=()=>({name:'Supporter Vert',av:'',coins:10000,bx:{classic:3,geoffroy:1,legends:0,collector:0,ultimate:0},cards:{},op:0,last:[],cl:{},ph:{},theme:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark',snd:1,red:0,gift:'',d:{date:'',o:0,k:0,c:0,w:0,du:0}});
+const def=()=>({name:'Supporter Vert',av:'',coins:10000,bx:{classic:3,geoffroy:1,legends:0,collector:0,ultimate:0},cards:{},op:0,last:[],cl:{},ph:{},theme:'dark',snd:1,red:0,gift:'',d:{date:'',o:0,k:0,c:0,w:0,du:0}});
 let S=def();try{const cur=localStorage.getItem(KEY);if(cur)Object.assign(S,JSON.parse(cur));else{const o=JSON.parse(localStorage.getItem(OLD)||'{}');['name','av','theme','snd','red','tear','est','ph','vol','vib','fs','eco','fast','conf'].forEach(k=>{if(o[k]!==undefined)S[k]=o[k]})}}catch(e){}
 try{if(!localStorage.getItem(KEY+'_avant_clubs')&&Object.keys(S.cards||{}).length)localStorage.setItem(KEY+'_avant_clubs',JSON.stringify(S))}catch(e){}
 /* v4.0 : état propre à chaque club (cards, last, rec, fv, sl, pt). Les boosters (S.bx) et les pièces restent communs. */
@@ -1139,7 +1139,8 @@ function swapS(k){try{if(!localStorage.getItem(KEY+'_avant_multi'))localStorage.
 const CF=['cards','last','rec','fv','sl','pt'],o={};S.cs=S.cs||{};CF.forEach(f=>{o[f]=S[f];delete S[f]});S.cs[S.club||'asse']=o;const n=S.cs[k]||{};delete S.cs[k];CF.forEach(f=>{if(n[f]!==undefined)S[f]=n[f]});if(!S.cards)S.cards={};if(!S.last)S.last=[];S.club=k}
 if(typeof CK!='undefined'&&CK&&CK!='asse'&&!window.CLUBDATA)setTimeout(()=>alert('⚠️ Le fichier clubs/'+CK+'.js n’a pas pu être lu.\n\n'+(window.__CE?'Erreur : '+window.__CE:'Fichier introuvable ou vide.')+'\n\nTu es revenu sur l’ASSE, ta collection est intacte.'),900);
 {const cur=window.CLUBDATA?CLUBDATA.key:'asse';if(!S.club)S.club='asse';if(S.club!=cur)swapS(cur)}
-const CLUBNAMES={asse:'AS Saint-Étienne',test:'Club test (dev)'},CLUBLIST=['asse'].concat(location.search.includes('dev')?['test']:[]);
+let DEVM=1;
+const CLUBNAMES={asse:'AS Saint-Étienne',test:'Club test (dev)'},CLUBLIST=['asse'].concat(DEVM?['test']:[]);
 {const cu=S.club||'asse';if(CLUBLIST.indexOf(cu)<0)CLUBLIST.push(cu);if(!CLUBNAMES[cu]&&window.CLUBDATA)CLUBNAMES[cu]=CLUBDATA.n}
 const today=()=>new Date().toISOString().slice(0,10);
 let _sv=0;function saveNow(){clearTimeout(_sv);_sv=0;S.sv=Date.now();let j;try{j=JSON.stringify(S);localStorage.setItem(KEY,j)}catch(e){}if(j)idb('put',j);gq()}
