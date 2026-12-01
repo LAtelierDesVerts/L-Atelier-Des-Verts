@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="fr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>L’Atelier des Verts</title><meta name="description" content="Jeu de cartes à collectionner des légendes de l’AS Saint-Étienne"><meta name="theme-color" content="#06120b"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Atelier des Verts">
+<script>var CK="";try{CK=JSON.parse(localStorage.getItem("adv_save_createur2")||"{}").club||""}catch(e){}if(CK&&CK!="asse"&&/^[a-z0-9_-]+$/.test(CK))document.write('<script src="clubs/'+CK+'.js"><\/script>')</script>
 <style>
 :root{--bg:#06120b;--bg2:#10241a;--tx:#eef6ef;--mu:#8fae98;--gr:#17a24a;--go:#e0b73a;--bd:#24402f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 :root[data-theme=light]{--bg:#eef5ee;--bg2:#fff;--tx:#0b1a10;--mu:#4d6a56;--bd:#c4d8c9;color-scheme:light}
@@ -1106,11 +1107,25 @@ const XMC=[
 ["Boule à neige du Chaudron","globe",4,"Secouez-la : la neige tombe sur un mini stade Geoffroy-Guichard."],
 ["La Magie de Noël","magic",6,"La carte la plus brillante de l’hiver : aurores boréales, étoiles filantes et sapin illuminé."]];
 XMC.forEach(([n,xm,r,ds])=>{const g=rng(hs(n)),b=[45,55,65,75,84,90,94][r];addCard({n,p:'NOËL',dt:'Édition 2026',dec:7,r,a:jj(b+g()*8),d:jj(b+g()*8),nt:jj(b+g()*6+2),ds,ev:1,xm})});
+/* ===== v4.0 MULTI-CLUBS : un fichier clubs/xxx.js REMPLACE les cartes ASSE (ids propres à chaque club : on n'ajoute qu'À LA FIN) ===== */
+if(window.CLUBDATA){const D=CLUBDATA;CARDS.length=0;OLDMAP.length=0;CLUBS[D.key]={n:D.n,s:D.s};
+D.players.trim().split('\n').forEach(s=>{s=s.trim();if(!s)return;const[n,P,y1,y2,a,g,L]=s.split('|');const Y1=+y1,Y2=+y2,A_=+a,G_=+g,e=Y2>0?Y2:2026,st=Y1||e,dec=Math.max(0,Math.min(7,Math.floor(((st+e)/2-1950)/10)));
+let r=L=='1'?(A_>=200||G_>=60?3:A_>=100||G_>=25?2:A_>=40?1:0):(A_>=90?1:0);if(G_>=40)r=Math.max(r,2);if(D.rx&&D.rx[n]!=null)r=D.rx[n];
+const per=Y2===0?'':Y2<0?' (arrivé en '+Y1+')':Y1===Y2?' ('+Y1+')':' ('+Y1+'–'+Y2+')';
+const ds=Y2===0?'Dans l’effectif actuel.':PLB[P]+' de '+D.n+per+(A_?' : '+A_+' match'+(A_>1?'s':'')+' de Ligue '+L+(P!='G'&&G_?', '+G_+' but'+(G_>1?'s':''):''):'')+'.';
+const gg=rng(hs(n)),b=[45,55,65,75,84,90,94][r];
+addCard({n,p:PNN[P],dec,r,club:D.key,a:jj(b+gg()*14-7+(P=='A'?10:P=='M'?-3:P=='D'?-20:-35)),d:jj(b+gg()*14-7+(P=='D'?12:P=='G'?15:P=='M'?0:-25)),nt:jj(b+gg()*8-3),ds:ds+' Stats de jeu fictives.'})});
+if(D.c1)document.documentElement.style.setProperty('--gr',D.c1);if(D.c2)document.documentElement.style.setProperty('--go',D.c2)}
 CARDS.forEach(c=>{BR[c.r].push(c.id);DC[c.dec].push(c)});
 const BX={classic:{n:'Booster Vert Classique',c:100,k:5,m:0,w:[66,24,7.5,1.8,.55,.1,.02],g:['#17a24a','#06441f']},geoffroy:{n:'Booster Geoffroy-Guichard',c:250,k:5,m:1,w:[40,34,17,6,2.3,.6,.1],g:['#0f6b34','#041a0d']},legends:{n:'Booster Légendes',c:600,k:5,m:3,w:[18,32,28,15,5.5,1.2,.3],g:['#8a1fd0','#240a42']},collector:{n:'Booster Collector',c:1200,k:6,m:4,w:[0,24,38,26,9.5,2,.5],g:['#d6a62a','#4a3208']},ultimate:{n:'Booster Ultimate',c:3000,k:6,m:5,w:[0,0,24,38,28,8,2],g:['#37d9f0','#0b2f4a']}};
 const def=()=>({name:'Supporter Vert',av:'',coins:10000,bx:{classic:3,geoffroy:1,legends:0,collector:0,ultimate:0},cards:{},op:0,last:[],cl:{},ph:{},theme:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark',snd:1,red:0,gift:'',d:{date:'',o:0,k:0,c:0,w:0,du:0}});
 let S=def();try{const cur=localStorage.getItem(KEY);if(cur)Object.assign(S,JSON.parse(cur));else{const o=JSON.parse(localStorage.getItem(OLD)||'{}');['name','av','theme','snd','red','tear','est','ph','vol','vib','fs','eco','fast','conf'].forEach(k=>{if(o[k]!==undefined)S[k]=o[k]})}}catch(e){}
 try{if(!localStorage.getItem(KEY+'_avant_clubs')&&Object.keys(S.cards||{}).length)localStorage.setItem(KEY+'_avant_clubs',JSON.stringify(S))}catch(e){}
+/* v4.0 : état propre à chaque club (cards, last, rec, fv, sl, pt). Les boosters (S.bx) et les pièces restent communs. */
+function swapS(k){try{if(!localStorage.getItem(KEY+'_avant_multi'))localStorage.setItem(KEY+'_avant_multi',JSON.stringify(S))}catch(e){}
+const CF=['cards','last','rec','fv','sl','pt'],o={};S.cs=S.cs||{};CF.forEach(f=>{o[f]=S[f];delete S[f]});S.cs[S.club||'asse']=o;const n=S.cs[k]||{};delete S.cs[k];CF.forEach(f=>{if(n[f]!==undefined)S[f]=n[f]});if(!S.cards)S.cards={};if(!S.last)S.last=[];S.club=k}
+{const cur=window.CLUBDATA?CLUBDATA.key:'asse';if(!S.club)S.club='asse';if(S.club!=cur)swapS(cur)}
+const CLUBNAMES={asse:'AS Saint-Étienne',test:'Club test (dev)'},CLUBLIST=['asse'].concat(location.search.includes('dev')?['test']:[]);
 const today=()=>new Date().toISOString().slice(0,10);
 let _sv=0;function saveNow(){clearTimeout(_sv);_sv=0;S.sv=Date.now();let j;try{j=JSON.stringify(S);localStorage.setItem(KEY,j)}catch(e){}if(j)idb('put',j);gq()}
 function idb(m,v){return new Promise(res=>{try{const r=indexedDB.open('adv_backup',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onerror=()=>res(null);r.onsuccess=()=>{const db=r.result;try{const tx=db.transaction('s',m=='get'?'readonly':'readwrite'),st=tx.objectStore('s'),q=m=='get'?st.get('main'):st.put(v,'main');q.onsuccess=()=>res(q.result==null?null:q.result);q.onerror=()=>res(null);tx.oncomplete=()=>db.close()}catch(e){res(null)}}}catch(e){res(null)}})}
@@ -1151,7 +1166,7 @@ s+=`<polygon points="92,88 108,88 112,100 88,100" fill="#fff"/><path d="M89 60L1
 s+=`<rect x="97" y="56" width="6" height="6" fill="${sk}"/><circle cx="100" cy="50" r="9" fill="${sk}"/><path d="M91 49A9 9 0 0 1 109 49Q100 42 91 49Z" fill="${hr}"/><circle cx="${P.b[0]}" cy="${P.b[1]}" r="5" fill="#fff" stroke="#111" stroke-width="1.2"/>`;
 if(c.r>=4)for(let i=0;i<9;i++)s+=`<path d="M${g()*200} ${g()*70}l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="${col}"/>`;
 return s+'</svg>'}
-const TYN={GAR:'Gardien',DÉF:'Défenseur',MIL:'Milieu',ATT:'Attaquant',VILLE:'Ville de Saint-Étienne',NOËL:'Spécial Noël'};
+const TYN={GAR:'Gardien',DÉF:'Défenseur',MIL:'Milieu',ATT:'Attaquant',VILLE:'Ville de Saint-Étienne',NOËL:'Spécial Noël',CLUB:'Histoire : le club',SAISON:'Histoire : saisons',RIVAL:'Histoire : rivaux',TITRE:'Histoire : titres',EUROPE:'Histoire : Europe',ÉPOQUE:'Histoire : époques',DATE:'Histoire : dates clés',COUPE:'Histoire : coupes',COACH:'Entraîneurs'};
 const kind=c=>c.xm?'Noël':c.ev?'Histoire':'Joueur';
 const pad=c=>String(c.id+1).padStart(3,'0')+'/'+CARDS.length;
 function cardH(c,x=''){const r=RAR[c.r],fs=c.n.length>20?4.6:c.n.length>15?5.4:c.n.length>11?6.2:7.2;
@@ -1163,7 +1178,7 @@ const sp=(x,y,s)=>`<path d="M${x} ${y-s}L${x+s*.28} ${y-s*.28}L${x+s} ${y}L${x+s
 return `<div class="pk"><svg viewBox="0 0 200 310" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="bg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b.g[0]}"/><stop offset="1" stop-color="${b.g[1]}"/></linearGradient><linearGradient id="mt${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e8e8e"/><stop offset=".25" stop-color="#f4f4f4"/><stop offset=".5" stop-color="#a9a9a9"/><stop offset=".75" stop-color="#fafafa"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient><radialGradient id="gl${u}"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="${b.g[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${b.g[0]}" stop-opacity="0"/></radialGradient><pattern id="rb${u}" width="3" height="4" patternUnits="userSpaceOnUse"><rect width="1.2" height="4" fill="#000" opacity=".28"/></pattern></defs><rect width="200" height="310" fill="url(#bg${u})"/>${r}<circle cx="100" cy="140" r="84" fill="url(#gl${u})"/><polygon points="0,205 200,70 200,120 0,262" fill="#fff" opacity=".06"/><path d="M0 0H200V130Q100 85 0 150Z" fill="#fff" opacity=".1"/>${sp(28,92,6)}${sp(172,112,5)}${sp(40,190,4)}${sp(164,196,6)}<image href="${LOGO}" x="53" y="72" width="94" height="127" preserveAspectRatio="xMidYMid meet"/><rect width="200" height="30" fill="url(#mt${u})"/><rect width="200" height="30" fill="url(#rb${u})"/><rect y="30" width="200" height="3" fill="#000" opacity=".28"/><text x="100" y="48" font-size="7.5" font-weight="800" letter-spacing="1.6" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">ULTIMATE CARD COLLECTION</text><text x="100" y="219" font-size="13" text-anchor="middle" fill="#ffd84a">${st}</text><rect x="12" y="226" width="176" height="34" rx="5" fill="#06140c" fill-opacity=".88" stroke="#e0b73a" stroke-width="1.6"/><text x="100" y="248" font-size="13" font-weight="900" text-anchor="middle" fill="#fff" textLength="${Math.min(160,nm.length*9)}" lengthAdjust="spacingAndGlyphs" font-family="system-ui,sans-serif">${nm}</text><text x="100" y="278" font-size="9" font-weight="800" letter-spacing="1" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">${b.k} CARTES · ${RAR[b.m][0].toUpperCase()}+</text><rect y="288" width="200" height="22" fill="url(#mt${u})"/><rect y="288" width="200" height="22" fill="url(#rb${u})"/><rect x="1" y="1" width="198" height="308" rx="8" fill="none" stroke="#e0b73a" stroke-width="2"/></svg></div>`}
 /* LOGIQUE */
 const uq=()=>Object.keys(S.cards).length,cnt=f=>CARDS.filter(c=>S.cards[c.id]&&f(c)).length,tot=()=>Object.values(S.bx).reduce((a,b)=>a+b,0);
-const dp=i=>cnt(c=>c.dec==i)/DC[i].length*100,sell=c=>Math.round((RAR[c.r][3]+Math.floor(c.nt/10))*(c.sp?1.5:1));
+const dp=i=>cnt(c=>c.dec==i)/(DC[i].length||1)*100,sell=c=>Math.round((RAR[c.r][3]+Math.floor(c.nt/10))*(c.sp?1.5:1));
 const lvl=()=>Math.floor(Math.sqrt((uq()*10+S.op*20)/50))+1;
 const power=()=>CARDS.filter(c=>S.cards[c.id]).sort((a,b)=>b.nt-a.nt).slice(0,11).reduce((a,c)=>a+c.nt,0);
 function gain(n){S.coins+=n;S.d.c+=n;if(n>0)S.te=(S.te||0)+n}
@@ -1338,7 +1353,7 @@ ${sec('Jeu')}${b('Confirmer « Tout vendre »','conf',S.conf!==0,'Évite de vend
 ${inst()}${gui()}${sec('Sauvegarde')}<p class="sm" style="margin:0 0 8px">✅ Ta progression est enregistrée automatiquement sur cet appareil (double copie).<br>Dernier enregistrement : ${fmt(S.sv)}<br>Dernier fichier de sauvegarde : ${S.bk?fmt(S.bk):'jamais'}</p><div class="row" style="margin:8px 0"><button class="btn go f" data-a="dl">💾 Télécharger ma sauvegarde</button></div><div class="row" style="margin:8px 0"><button class="btn gh f" data-a="imf">📂 Charger un fichier de sauvegarde</button></div><input type="file" id="bf" accept=".json,application/json" hidden><details style="margin-top:8px"><summary class="sm">Copier / coller (avancé)</summary><textarea id="ex" rows="3" placeholder="Sauvegarde (copier / coller)" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn" data-a="exp">Exporter</button><button class="btn go" data-a="imp">Importer</button></div></details>
 ${sec('Zone sensible')}<div class="row"><button class="btn rd" data-a="reset">Réinitialiser…</button></div>
 ${sec('Informations légales')}<div class="row" style="flex-wrap:wrap"><a class="btn gh f" style="text-decoration:none" href="privacy.html" target="_blank" rel="noopener">🔒 Règles de confidentialité</a><a class="btn gh f" style="text-decoration:none" href="terms.html" target="_blank" rel="noopener">📄 Conditions d’utilisation</a></div>
-<p class="sm" style="text-align:center;margin:14px 0 4px">L’Atelier des Verts · Ultimate Card Collection<br>${CARDS.length} cartes · Données enregistrées sur cet appareil · v3.5</p><button class="btn gh" data-a="close" style="width:100%;margin-top:8px">Fermer</button></div>`)}
+${clubBox()}<p class="sm" style="text-align:center;margin:14px 0 4px">L’Atelier des Verts · Ultimate Card Collection<br>${CARDS.length} cartes · Données enregistrées sur cet appareil · v3.5</p><button class="btn gh" data-a="close" style="width:100%;margin-top:8px">Fermer</button></div>`)}
 
 /* ===== SAUVEGARDE FICHIER ===== */
 A.dl=async function(){S.bk=Date.now();saveNow();const n='atelier-des-verts-'+new Date().toISOString().slice(0,10)+'.json',j=JSON.stringify(S);
@@ -1574,4 +1589,7 @@ fpsShow();
 
 function wpFit(){const k=document.querySelector('.fc.b .bk');if(!k)return;let f=4.2;k.style.setProperty('--bf',f);let n=0;while(k.scrollHeight>k.clientHeight+1&&f>2.9&&n++<14){f=Math.round((f-.1)*10)/10;k.style.setProperty('--bf',f)}}
 {const oi=insp;insp=function(id){const r=oi(id);requestAnimationFrame(()=>requestAnimationFrame(wpFit));return r}}
+/* v4.0 sélecteur de club */
+const clubBox=()=>CLUBLIST.length<2?'':`<div class="box"><b>⚽ Club</b><p class="sm" style="margin:2px 0 8px">Chaque club a sa propre collection. Tes cartes ASSE sont conservées.</p><div class="row" style="flex-wrap:wrap">${CLUBLIST.map(k=>`<button class="btn ${k==(S.club||'asse')?'go':'gh'}" data-a="club" data-v="${k}">${CLUBNAMES[k]}</button>`).join('')}</div></div>`;
+A.club=v=>{if(v==(S.club||'asse'))return;swapS(v);saveNow();setTimeout(()=>location.reload(),150)};
 </script></body></html>
