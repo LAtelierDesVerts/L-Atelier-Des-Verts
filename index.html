@@ -1161,7 +1161,7 @@ s+=`<text x="100" y="122" font-size="96" text-anchor="middle" opacity=".1">⚽</
 if(c.r>=2)for(let i=0;i<6+c.r*2;i++)s+=`<path d="M${(g()*190+5).toFixed(0)} ${(g()*110+4).toFixed(0)}l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z" fill="#fff" opacity=".85"/>`;
 if(!pk)s+=`<rect y="128" width="200" height="22" fill="#000" opacity=".5"/><text x="100" y="143" font-size="11" font-weight="800" letter-spacing="2" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">ASSE · ${DEC[c.dec]}S</text>`;
 return s+'</svg>'}
-const poolPh=c=>{const k=Object.keys(WP).filter(x=>x.startsWith('~p')).sort();return k.length?WP[k[Math.abs(hs(c.n||'asse'))%k.length]]:''};
+const poolPh=c=>{const k=Object.keys(WP).filter(x=>window.CLUBDATA?x.startsWith('~pq'+CLUBDATA.key+'_'):(x.startsWith('~p')&&!x.startsWith('~pq'))).sort();return k.length?WP[k[Math.abs(hs(c.n||'asse'))%k.length]]:''};
 /* vraie photo de la carte : perso, sinon Wikipédia / Wikimedia Commons */
 const ownPh=c=>(c.n&&((S.ph&&S.ph[c.n])||WP[c.n]))||'';
 function art(c){if(c.xm)return xmArt(c);const own=ownPh(c),bg=own||(c.n&&c.p!='VILLE'?poolPh(c):'');
@@ -1523,7 +1523,7 @@ tuto();if(S.op>0&&(!S.bk||Date.now()-S.bk>6048e5))setTimeout(()=>toast('💾 Pen
 
 /* ===== v2.6 : photos Wikipédia automatiques ===== */
 function wpdb(m,k,v){return new Promise(res=>{try{const r=indexedDB.open('adv_wp',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onerror=()=>res(null);r.onsuccess=()=>{try{const db=r.result,tx=db.transaction('s',m=='all'?'readonly':'readwrite'),st=tx.objectStore('s');if(m=='all'){const o={},q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(c){o[c.key]=c.value;c.continue()}else res(o)};q.onerror=()=>res(null)}else{st.put(v,k);tx.oncomplete=()=>res(1);tx.onerror=()=>res(null)}}catch(e){res(null)}}}catch(e){res(null)}})}
-const wpNz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean);
+const wpNz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ł/g,'l').replace(/đ/g,'d').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean);
 async function wpQ(lang,q,mode,name){
 const u='https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&exchars=300&exlimit=6'+(mode=='s'?'&generator=search&gsrlimit=6&gsrsearch='+encodeURIComponent(q):'&titles='+encodeURIComponent(q));
 const r=await fetch(u);if(!r.ok)throw new Error('http');const j=await r.json();
@@ -1534,7 +1534,7 @@ if(!/football|soccer|gardien|défenseur|milieu|attaquant|entraîneur|joueur|goal
 return p.thumbnail.source}
 return null}
 async function wpFind(name){
-for(const [l,q,m] of [['fr',name+' footballeur','s'],['fr',name+' (football)','t'],['fr',name+' (footballeur)','t'],['fr',name,'t'],['en',name+' footballer','s'],['en',name+' (footballer)','t'],['en',name,'t'],['fr',name,'s']]){
+for(const [l,q,m] of [...(window.CLUBDATA&&CLUBDATA.key!='asse'?[['fr',name+' footballeur '+CLUBDATA.n,'s']]:[]),['fr',name+' footballeur','s'],['fr',name+' (football)','t'],['fr',name+' (footballeur)','t'],['fr',name,'t'],['en',name+' footballer','s'],['en',name+' (footballer)','t'],['en',name,'t'],['fr',name,'s']]){
 const u=await wpQ(l,q,m,name);if(u)return u}
 const tk=wpNz(name),c=await wpCommons('"'+name+'"',10,t=>{const w=wpNz(t);return tk.every(x=>w.includes(x))});
 return c[0]||null}
@@ -1563,9 +1563,9 @@ for(const p of await q('s',n+' Saint-Étienne')){const tt=wpNz(String(p.title).r
 return null}
 /* réserve de photos du Chaudron pour les saisons, titres, décennies... */
 async function wpPool(){
-if(Object.keys(WP).filter(k=>k.startsWith('~p')).length>=12)return;
-let L=[];for(const q of ['"Stade Geoffroy-Guichard"','AS Saint-Étienne supporters']){try{L.push(...await wpCommons(q,30))}catch(e){}}
-let i=0;for(const u of [...new Set(L)]){if(i>=30)break;try{const d=await wpImg(u);WP['~p'+String(i).padStart(2,'0')]=d;await wpdb('put','~p'+String(i).padStart(2,'0'),d);i++}catch(e){}}
+const CD=window.CLUBDATA,PX=CD?'~pq'+CD.key+'_':'~p';if(Object.keys(WP).filter(k=>CD?k.startsWith(PX):(k.startsWith('~p')&&!k.startsWith('~pq'))).length>=12)return;
+let L=[];for(const q of (CD?(CD.key=='lens'?['"Stade Bollaert-Delelis"','RC Lens supporters']:['"'+CD.n+'" stade','"'+CD.n+'" supporters']):['"Stade Geoffroy-Guichard"','AS Saint-Étienne supporters'])){try{L.push(...await wpCommons(q,30))}catch(e){}}
+let i=0;for(const u of [...new Set(L)]){if(i>=30)break;try{const d=await wpImg(u);WP[PX+String(i).padStart(2,'0')]=d;await wpdb('put',PX+String(i).padStart(2,'0'),d);i++}catch(e){}}
 if(i&&$('#ov').hidden)render(1)}
 function wpImg(url){return new Promise((res,rej)=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const W=320,H=240,c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.min(im.width/W,im.height/H),w=W*k,h=H*k;c.getContext('2d').drawImage(im,(im.width-w)/2,(im.height-h)*.12,w,h,0,0,W,H);res(c.toDataURL('image/jpeg',.74))}catch(e){rej(e)}};im.onerror=()=>rej(new Error('img'));im.src=url})}
 let WPB=0;
@@ -1575,8 +1575,8 @@ if(WPB||!WPL||S.wp===0||!navigator.onLine||!/^https?:/.test(location.protocol))r
 await wpPool();
 if(S.cityfix!==3){CITY.forEach(c=>{delete WP[c[0]];delete WPF[c[0]];wpdb('put',c[0],'')});wpdb('put','~f',WPF);S.cityfix=3;save()}
 const mine=new Set(Object.keys(S.cards||{}).map(i=>CARDS[i]&&CARDS[i].n)),now=Date.now();
-const people=new Set(B.map(p=>p.n).concat(HE.filter(h=>h[1]=='COACH').map(h=>h[0])));
-const q=[...new Set([...people,...Object.keys(EVW),...Object.keys(CITYW)])].filter(n=>!(S.ph&&S.ph[n])&&!WP[n]&&!NOPH.has(n)&&(n.includes(' ')||EVW[n]||CITYW[n])&&!(WPF[n]&&now-WPF[n]<6048e5)).sort((a,b)=>(mine.has(b)?1:0)-(mine.has(a)?1:0));
+const CD=window.CLUBDATA,people=new Set(CD?CARDS.filter(c=>c.club==CD.key&&c.n).map(c=>c.n):B.map(p=>p.n).concat(HE.filter(h=>h[1]=='COACH').map(h=>h[0])));
+const q=[...new Set(CD?[...people]:[...people,...Object.keys(EVW),...Object.keys(CITYW)])].filter(n=>!(S.ph&&S.ph[n])&&!WP[n]&&!NOPH.has(n)&&(n.includes(' ')||EVW[n]||CITYW[n])&&!(WPF[n]&&now-WPF[n]<6048e5)).sort((a,b)=>(mine.has(b)?1:0)-(mine.has(a)?1:0));
 let i=0,got=0,bad=0;
 const w=async()=>{while(i<q.length&&S.wp!==0&&bad<6){const n=q[i++];let u;
 try{u=CITYW[n]?await wpCity(n,CITYW[n]):EVW[n]?await wpPage(EVW[n]):await wpFind(n)}catch(e){bad++;await new Promise(r=>setTimeout(r,1500));continue}
