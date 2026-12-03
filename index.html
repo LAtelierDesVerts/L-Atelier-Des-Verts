@@ -1140,7 +1140,7 @@ const CF=['cards','last','rec','fv','sl','pt'],o={};S.cs=S.cs||{};CF.forEach(f=>
 if(typeof CK!='undefined'&&CK&&CK!='asse'&&!window.CLUBDATA)setTimeout(()=>alert('⚠️ Le fichier clubs/'+CK+'.js n’a pas pu être lu.\n\n'+(window.__CE?'Erreur : '+window.__CE:'Fichier introuvable ou vide.')+'\n\nTu es revenu sur l’ASSE, ta collection est intacte.'),900);
 {const cur=window.CLUBDATA?CLUBDATA.key:'asse';if(!S.club)S.club='asse';if(S.club!=cur)swapS(cur)}
 let DEVM=1;
-const CLUBNAMES={asse:'AS Saint-Étienne',test:'Club test (dev)'},CLUBLIST=['asse'].concat(DEVM?['test']:[]);
+const CLUBNAMES={asse:'AS Saint-Étienne',lens:'RC Lens',test:'Club test (dev)'},CLUBLIST=['asse','lens'].concat(DEVM?['test']:[]);
 {const cu=S.club||'asse';if(CLUBLIST.indexOf(cu)<0)CLUBLIST.push(cu);if(!CLUBNAMES[cu]&&window.CLUBDATA)CLUBNAMES[cu]=CLUBDATA.n}
 const today=()=>new Date().toISOString().slice(0,10);
 let _sv=0;function saveNow(){clearTimeout(_sv);_sv=0;S.sv=Date.now();let j;try{j=JSON.stringify(S);localStorage.setItem(KEY,j)}catch(e){}if(j)idb('put',j);gq()}
