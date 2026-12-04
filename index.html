@@ -1185,7 +1185,7 @@ const CF=['cards','last','rec','fv','sl','pt'],o={};S.cs=S.cs||{};CF.forEach(f=>
 if(typeof CK!='undefined'&&CK&&CK!='asse'&&!window.CLUBDATA)setTimeout(()=>alert('⚠️ Le fichier clubs/'+CK+'.js n’a pas pu être lu.\n\n'+(window.__CE?'Erreur : '+window.__CE:'Fichier introuvable ou vide.')+'\n\nTu es revenu sur l’ASSE, ta collection est intacte.'),900);
 {const cur=window.CLUBDATA?CLUBDATA.key:'asse';if(!S.club)S.club='asse';if(S.club!=cur)swapS(cur)}
 let DEVM=1;
-const CLUBNAMES={asse:'AS Saint-Étienne',lens:'RC Lens',test:'Club test (dev)'},CLUBLIST=['asse','lens'].concat(DEVM?['test']:[]);
+const CLUBNAMES={asse:'AS Saint-Étienne',lens:'RC Lens'},CLUBLIST=['asse','lens'];
 {const cu=S.club||'asse';if(CLUBLIST.indexOf(cu)<0)CLUBLIST.push(cu);if(!CLUBNAMES[cu]&&window.CLUBDATA)CLUBNAMES[cu]=CLUBDATA.n}
 const today=()=>new Date().toISOString().slice(0,10);
 let _sv=0;function saveNow(){clearTimeout(_sv);_sv=0;S.sv=Date.now();let j;try{j=JSON.stringify(S);localStorage.setItem(KEY,j)}catch(e){}if(j)idb('put',j);gq()}
@@ -1652,7 +1652,7 @@ fpsShow();
 function wpFit(){const k=document.querySelector('.fc.b .bk');if(!k)return;let f=4.2;k.style.setProperty('--bf',f);let n=0;while(k.scrollHeight>k.clientHeight+1&&f>2.9&&n++<14){f=Math.round((f-.1)*10)/10;k.style.setProperty('--bf',f)}}
 {const oi=insp;insp=function(id){const r=oi(id);requestAnimationFrame(()=>requestAnimationFrame(wpFit));return r}}
 /* v4.0 sélecteur de club */
-const clubBox=()=>CLUBLIST.length<2?'':`<div class="box"><b>⚽ Club</b><p class="sm" style="margin:2px 0 8px">Chaque club a sa propre collection. Tes cartes ASSE sont conservées.</p><div class="row" style="flex-wrap:wrap">${CLUBLIST.map(k=>`<button class="btn ${k==(S.club||'asse')?'go':'gh'}" data-a="club" data-v="${k}">${CLUBNAMES[k]}</button>`).join('')}</div></div>`;
+const clubBox=()=>CLUBLIST.length<2?'':`<div class="box" style="margin:26px 0 18px"><b>⚽ Club</b><p class="sm" style="margin:2px 0 12px">Chaque club a sa propre collection. Tes cartes ASSE sont conservées.</p><div class="row" style="flex-wrap:wrap;gap:10px">${CLUBLIST.map(k=>`<button class="btn ${k==(S.club||'asse')?'go':'gh'}" data-a="club" data-v="${k}">${CLUBNAMES[k]}</button>`).join('')}</div></div>`;
 A.club=v=>{if(v==(S.club||'asse'))return;swapS(v);saveNow();setTimeout(()=>location.reload(),150)};
 </script>
 <script>
