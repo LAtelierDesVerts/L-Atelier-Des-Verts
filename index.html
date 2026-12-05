@@ -445,11 +445,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 #nav button.ping:after{top:12px;right:12px}
 
 /* ===== ACTUALITÉS ===== */
-.nb{display:flex;align-items:center;gap:12px;border-color:var(--go)!important;background:linear-gradient(135deg,rgba(224,183,58,.2),rgba(255,255,255,.04));cursor:pointer;margin-bottom:12px}
-.nb .f,.nwh .f{flex:1;min-width:0}.nb small,.nw small{display:block;opacity:.65;font-size:12px;margin-top:1px}
-.nwe{font-size:26px;line-height:1}.nwh{display:flex;gap:12px;align-items:center}
-.nwb{margin:10px 0 0;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.5}
-.nw.pin{border-color:var(--go)!important}
+.nxn{display:flex;align-items:center;gap:12px;border-color:var(--go)!important;background:linear-gradient(135deg,rgba(224,183,58,.2),rgba(255,255,255,.04));cursor:pointer;margin-bottom:12px}
+.nxn .f,.nxh .f{flex:1;min-width:0}.nxn small,.nxc small{display:block;opacity:.65;font-size:12px;margin-top:1px}
+.nxe{font-size:26px;line-height:1}.nxh{display:flex;gap:12px;align-items:center}
+.nxb{margin:10px 0 0;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.5}
+.nxc.nxp{border-color:var(--go)!important}
 </style></head><body>
 <div id="intro" aria-hidden="true" role="presentation"><div class="iv-bg"></div><div class="iv-grass"></div><i class="iv-beam" style="--r:-27deg;--d:.1s"></i><i class="iv-beam" style="--r:0deg;--d:.3s;opacity:.4"></i><i class="iv-beam" style="--r:27deg;--d:.5s"></i><div class="iv-stage"><div class="iv-hero"><svg class="iv-circ" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" pathLength="1"/></svg><div class="iv-glow"></div><div class="iv-crest"><div class="iv-rise"><img id="ivLogo" alt=""><span class="iv-glint"></span></div></div></div><div class="iv-txt"><div class="iv-title"><span class="iv-w"><b style="--d:1s">L’Atelier</b></span><span class="iv-w"><b style="--d:1.12s">des</b></span><span class="iv-w"><b style="--d:1.24s">Verts</b></span></div><p class="iv-sub">Ultimate Card Collection</p><div class="iv-bar"><i></i></div></div></div><div class="iv-fx"></div></div>
 <script>(function(){var el=document.getElementById('intro');if(!el)return;try{if(sessionStorage.getItem('adv_intro')){el.parentNode.removeChild(el);return}}catch(e){}window.__IV={el:el};setTimeout(function(){var e=document.getElementById('intro');if(e&&e.parentNode)e.parentNode.removeChild(e)},9000)})()</script>
@@ -1423,8 +1423,8 @@ const nSeen=()=>{try{return +localStorage.getItem('adv_nseen')||0}catch(e){retur
 const newsSeen=()=>{try{localStorage.setItem('adv_nseen',String(nTop()))}catch(e){}};
 const nTx=t=>supEsc(t).replace(/(https?:\/\/[^\s<>"'`]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" style="color:var(--go);text-decoration:underline">$1</a>');
 const nDate=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
-const newsHtml=()=>{const L=nList().sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||nTs(b)-nTs(a));return L.length?L.map(n=>`<div class="box nw${n.pinned?' pin':''}"><div class="nwh"><span class="nwe">${supEsc(n.emoji||'📰')}</span><div class="f"><b>${n.pinned?'📌 ':''}${supEsc(n.title)}</b><small>${nDate(n.created_at)}</small></div></div>${n.body?`<p class="nwb">${nTx(n.body)}</p>`:''}</div>`).join(''):'<div class="box"><p class="sm" style="margin:0">Aucune actualité pour le moment. Reviens vite ! 💚</p></div>'};
-const newsBan=()=>{if(!newsUnread())return '';const n=nList().sort((a,b)=>nTs(b)-nTs(a))[0];return n?`<div class="box nb" data-a="tab" data-v="news"><span class="nwe">${supEsc(n.emoji||'📰')}</span><div class="f"><b>${supEsc(n.title)}</b><small>Nouveau · appuie pour lire</small></div><span style="font-size:22px">›</span></div>`:''};
+const newsHtml=()=>{const L=nList().sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||nTs(b)-nTs(a));return L.length?L.map(n=>`<div class="box nxc${n.pinned?' nxp':''}"><div class="nxh"><span class="nxe">${supEsc(n.emoji||'📰')}</span><div class="f"><b>${n.pinned?'📌 ':''}${supEsc(n.title)}</b><small>${nDate(n.created_at)}</small></div></div>${n.body?`<p class="nxb">${nTx(n.body)}</p>`:''}</div>`).join(''):'<div class="box"><p class="sm" style="margin:0">Aucune actualité pour le moment. Reviens vite ! 💚</p></div>'};
+const newsBan=()=>{if(!newsUnread())return '';const n=nList().sort((a,b)=>nTs(b)-nTs(a))[0];return n?`<div class="box nxn" data-a="tab" data-v="news"><span class="nxe">${supEsc(n.emoji||'📰')}</span><div class="f"><b>${supEsc(n.title)}</b><small>Nouveau · appuie pour lire</small></div><span style="font-size:22px">›</span></div>`:''};
 V.news=()=>`<h2>📰 Actualités</h2><div id="nws">${newsHtml()}</div>`;
 async function newsFetch(){if(!supOn())return;try{const r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/news?select=id,title,body,emoji,pinned,club,created_at&published=eq.true&order=created_at.desc&limit=40',{headers:{apikey:SUPA.key}});if(!r.ok)return;const l=await r.json();if(!Array.isArray(l))return;NEWS.l=l;try{localStorage.setItem('adv_news',JSON.stringify(l))}catch(e){}
 if(T=='news'){newsSeen();const e=$('#nws');if(e)e.innerHTML=newsHtml()}const b=$('#nbn');if(b)b.innerHTML=newsBan();supBadge()}catch(e){}}
