@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Support · L’Atelier des Verts</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#07150d;--bg2:#0d2216;--tx:#eef6ef;--mu:#9fb8a7;--gr:#17a24a;--go:#e0b73a;--rd:#ff3b30}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:680px;margin:auto;height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(224,183,58,.35);background:var(--bg2)}
+header b{flex:1;font-size:16px}header button{width:auto}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;border-radius:12px;padding:10px 14px;font-weight:700;background:rgba(255,255,255,.1);cursor:pointer}
+button.go{background:linear-gradient(135deg,#f6dc8a,#c9962a);color:#2a1d00}
+input,textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 12px;outline:0}
+input:focus,textarea:focus{border-color:var(--go)}
+.pad{padding:16px}.mut{color:var(--mu);font-size:13px}.err{color:#ff8a80;font-size:13px;min-height:18px}
+#list{flex:1;overflow-y:auto}
+.tab{display:flex;gap:8px;padding:10px 14px}.tab button{flex:1;padding:8px}.tab .on{background:var(--gr);color:#fff}
+.it{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer}
+.it:active{background:rgba(255,255,255,.06)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--rd);flex:none}.dot.off{background:transparent}
+.it .f{flex:1;min-width:0}.it b{display:block}.it p{margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mu);font-size:13px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(224,183,58,.18);color:var(--go);margin-right:6px}
+#chat{flex:1;display:flex;flex-direction:column;min-height:0}
+#msgs{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.sb{max-width:84%;padding:9px 12px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
+.sb small{display:block;opacity:.6;font-size:10px;margin-top:3px}
+.sb.u{align-self:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-bottom-left-radius:5px}
+.sb.a{align-self:flex-end;background:linear-gradient(135deg,var(--gr),#0d5f2b);border-bottom-right-radius:5px}
+.info{margin:0 14px 8px;font-size:12px;color:var(--mu);word-break:break-word}
+.comp{display:flex;gap:8px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.1);background:var(--bg2)}
+.comp textarea{resize:none}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+
+<div id="vLogin" class="pad" hidden>
+  <h2 style="margin:20px 0 6px">🛟 Support · Admin</h2><p class="mut">Connexion réservée à l’administrateur.</p>
+  <p><input id="em" type="email" placeholder="E-mail admin" autocomplete="username"></p>
+  <p><input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password"></p>
+  <p class="err" id="lerr"></p><button class="go" id="bLogin" style="width:100%">Se connecter</button>
+</div>
+
+<div id="vList" hidden style="display:flex;flex-direction:column;flex:1;min-height:0">
+  <header><b>🛟 Messages des joueurs</b><button id="bRef">⟳</button><button id="bOut">Quitter</button></header>
+  <div class="tab"><button id="tOpen" class="on">Ouverts</button><button id="tDone">Résolus</button></div>
+  <div id="list"></div>
+</div>
+
+<div id="vChat" hidden style="display:flex;flex-direction:column;flex:1;min-height:0">
+  <header><button id="bBack">←</button><b id="cTitle">Conversation</b><button id="bClose"></button></header>
+  <div class="info" id="cInfo"></div>
+  <div id="msgs"></div>
+  <div class="comp"><textarea id="rep" rows="2" placeholder="Ta réponse…" maxlength="1500"></textarea><button class="go" id="bSend">➤</button></div>
+</div>
+
+</div>
+<script>
+/* ===== À REMPLIR : les mêmes valeurs que dans index.html ===== */
+const C={url:'https://cpuepopiaiofikefqnlw.supabase.co',key:'sb_publishable_QV_erjpnKLcHP16cyfxTCg_SVFo61mL'};
+/* =========================================================== */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt=t=>new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+let tok=null,tickets=[],cur=null,filt='open',busy=0;
+try{tok=JSON.parse(localStorage.getItem('adv_adm')||'null')}catch(e){}
+const show=v=>{['vLogin','vList','vChat'].forEach(i=>$('#'+i).hidden=i!=v)};
+function save(r){tok={access_token:r.access_token,refresh_token:r.refresh_token};localStorage.setItem('adv_adm',JSON.stringify(tok))}
+function logout(){tok=null;cur=null;localStorage.removeItem('adv_adm');show('vLogin')}
+async function login(){$('#lerr').textContent='';try{const r=await fetch(C.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('#em').value.trim(),password:$('#pw').value})});if(!r.ok)throw 0;save(await r.json());start()}catch(e){$('#lerr').textContent='Identifiants incorrects ou configuration manquante.'}}
+async function refresh(){const r=await fetch(C.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:tok.refresh_token})});if(!r.ok){logout();throw new Error('auth')}save(await r.json())}
+async function api(path,opt,retry){opt=opt||{};if(!tok)throw new Error('auth');const r=await fetch(C.url+'/rest/v1/'+path,{...opt,headers:{apikey:C.key,Authorization:'Bearer '+tok.access_token,'Content-Type':'application/json',...(opt.headers||{})}});if(r.status==401&&retry!==0){await refresh();return api(path,opt,0)}if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
+async function loadList(){try{tickets=await api('tickets?select=*&order=last_at.desc&limit=200');drawList()}catch(e){}}
+function drawList(){const un=tickets.filter(t=>!t.closed&&!t.admin_read).length;document.title=(un?'('+un+') ':'')+'Support · L’Atelier des Verts';
+ const L=tickets.filter(t=>filt=='open'?!t.closed:t.closed);
+ $('#list').innerHTML=L.length?L.map(t=>`<div class="it" data-id="${t.id}"><span class="dot ${t.admin_read?'off':''}"></span><div class="f"><b><span class="chip">${esc(t.cat||'—')}</span>${esc(t.club||'')}</b><p>${t.last_sender=='admin'?'Toi : ':''}${esc(t.preview||'')}</p></div><span class="mut">${fmt(t.last_at)}</span></div>`).join(''):'<p class="pad mut">Aucun message ici.</p>';
+ document.querySelectorAll('.it').forEach(e=>e.onclick=()=>openT(e.dataset.id))}
+async function openT(id){cur=tickets.find(t=>t.id==id);if(!cur)return;show('vChat');$('#cTitle').textContent=(cur.cat||'Message')+' · '+(cur.club||'');$('#cInfo').textContent=cur.info||'';$('#bClose').textContent=cur.closed?'Rouvrir':'✔ Résolu';await loadMsgs(1);
+ if(!cur.admin_read){cur.admin_read=true;api('tickets?id=eq.'+cur.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({admin_read:true})}).catch(()=>{})}}
+async function loadMsgs(sc){if(!cur)return;try{const m=await api('messages?select=sender,body,created_at&ticket_id=eq.'+cur.id+'&order=created_at.asc');const el=$('#msgs'),bot=el.scrollHeight-el.scrollTop-el.clientHeight<80;el.innerHTML=m.map(x=>`<div class="sb ${x.sender=='admin'?'a':'u'}">${esc(x.body)}<small>${fmt(x.created_at)}</small></div>`).join('');if(sc||bot)el.scrollTop=el.scrollHeight}catch(e){}}
+async function send(){const b=$('#rep').value.trim();if(!b||!cur||busy)return;busy=1;try{await api('messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({ticket_id:cur.id,sender:'admin',body:b})});await api('tickets?id=eq.'+cur.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({admin_read:true,last_sender:'admin',preview:b.slice(0,80),last_at:new Date().toISOString(),closed:false})});$('#rep').value='';cur.closed=false;$('#bClose').textContent='✔ Résolu';await loadMsgs(1);loadList()}catch(e){alert('Envoi impossible : '+e.message)}busy=0}
+async function toggleClose(){if(!cur)return;const v=!cur.closed;try{await api('tickets?id=eq.'+cur.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({closed:v})});cur.closed=v;cur=null;await loadList();show('vList')}catch(e){alert(e.message)}}
+function start(){show('vList');loadList()}
+$('#bLogin').onclick=login;$('#pw').onkeydown=e=>{if(e.key=='Enter')login()};
+$('#bOut').onclick=logout;$('#bRef').onclick=loadList;$('#bBack').onclick=()=>{cur=null;show('vList');loadList()};
+$('#bSend').onclick=send;$('#bClose').onclick=toggleClose;
+$('#tOpen').onclick=()=>{filt='open';$('#tOpen').classList.add('on');$('#tDone').classList.remove('on');drawList()};
+$('#tDone').onclick=()=>{filt='done';$('#tDone').classList.add('on');$('#tOpen').classList.remove('on');drawList()};
+setInterval(()=>{if(!tok||document.hidden)return;if(!$('#vChat').hidden)loadMsgs(0);else if(!$('#vList').hidden)loadList()},15000);
+if(!C.url||!C.key){show('vLogin');$('#lerr').textContent='Configuration manquante : remplis C.url et C.key en haut du fichier.'}else if(tok)start();else show('vLogin');
+</script></body></html>
