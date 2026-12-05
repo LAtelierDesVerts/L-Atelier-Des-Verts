@@ -443,6 +443,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .ping{position:relative}
 .ping:after{content:'';position:absolute;top:3px;right:3px;width:10px;height:10px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px rgba(8,22,15,.95)}
 #nav button.ping:after{top:12px;right:12px}
+
+/* ===== ACTUALITÉS ===== */
+.nb{display:flex;align-items:center;gap:12px;border-color:var(--go)!important;background:linear-gradient(135deg,rgba(224,183,58,.2),rgba(255,255,255,.04));cursor:pointer;margin-bottom:12px}
+.nb .f,.nwh .f{flex:1;min-width:0}.nb small,.nw small{display:block;opacity:.65;font-size:12px;margin-top:1px}
+.nwe{font-size:26px;line-height:1}.nwh{display:flex;gap:12px;align-items:center}
+.nwb{margin:10px 0 0;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.5}
+.nw.pin{border-color:var(--go)!important}
 </style></head><body>
 <div id="intro" aria-hidden="true" role="presentation"><div class="iv-bg"></div><div class="iv-grass"></div><i class="iv-beam" style="--r:-27deg;--d:.1s"></i><i class="iv-beam" style="--r:0deg;--d:.3s;opacity:.4"></i><i class="iv-beam" style="--r:27deg;--d:.5s"></i><div class="iv-stage"><div class="iv-hero"><svg class="iv-circ" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" pathLength="1"/></svg><div class="iv-glow"></div><div class="iv-crest"><div class="iv-rise"><img id="ivLogo" alt=""><span class="iv-glint"></span></div></div></div><div class="iv-txt"><div class="iv-title"><span class="iv-w"><b style="--d:1s">L’Atelier</b></span><span class="iv-w"><b style="--d:1.12s">des</b></span><span class="iv-w"><b style="--d:1.24s">Verts</b></span></div><p class="iv-sub">Ultimate Card Collection</p><div class="iv-bar"><i></i></div></div></div><div class="iv-fx"></div></div>
 <script>(function(){var el=document.getElementById('intro');if(!el)return;try{if(sessionStorage.getItem('adv_intro')){el.parentNode.removeChild(el);return}}catch(e){}window.__IV={el:el};setTimeout(function(){var e=document.getElementById('intro');if(e&&e.parentNode)e.parentNode.removeChild(e)},9000)})()</script>
@@ -1371,7 +1378,7 @@ if(a){const L=albL(a),n=L.filter(c=>S.cards[c.id]).length;return `<button class=
 return `<div class="box"><div class="row"><b class="f">📖 Mon album</b><span>${uq()} / ${CARDS.length}</span></div><div class="bar"><i style="width:${prog()}%"></i></div><p class="sm" style="margin:0">Chaque carte a une seule place. Termine un album pour gagner des pièces.</p></div><div class="g2">${ALB.map(a=>{const L=albL(a),n=L.filter(c=>S.cards[c.id]).length,p=n/L.length*100;return `<div class="box albc"><button class="albh" data-a="albo" data-v="${a[0]}"><i>${a[1]}</i><b>${a[2]}</b><span class="sm">${n} / ${L.length}${p>=100?' ✅':''}</span></button><div class="bar"><i style="width:${p}%"></i></div><div class="albr">${MS.map(m=>{const k='b_'+a[0]+'_'+m[0],ok=p>=m[0],got=S.cl[k];return `<button class="btn ${got?'gh':'go'}" data-a="aclaim" data-v="${a[0]}|${m[0]}" ${ok&&!got?'':'disabled'}>${m[0]}% ${got?'✔':'+'+m[1]}</button>`}).join('')}</div></div>`}).join('')}</div>`}
 /* VUES */
 let T='home',F={q:'',dec:'',r:'',p:'',s:'id',v:'own',n:30},AL=null,AN=30;
-const TABS=[['home','🏠','Accueil'],['col','🗂️','Collection'],['all','🃏','Toutes les cartes'],['box','📦','Boosters'],['mkt','🏪','Marché'],['alb','📖','Album'],['mis','🎯','Défis'],['pro','👤','Profil'],['sup','🛟','Support'],['ctc','✉️','Contact']];
+const TABS=[['home','🏠','Accueil'],['col','🗂️','Collection'],['all','🃏','Toutes les cartes'],['box','📦','Boosters'],['mkt','🏪','Marché'],['alb','📖','Album'],['mis','🎯','Défis'],['pro','👤','Profil'],['news','📰','Actualités'],['sup','🛟','Support'],['ctc','✉️','Contact']];
 const prog=()=>Math.round(uq()/CARDS.length*10000)/100;
 const V={
 home(){const gift=S.gift!=today(),ms=M.filter(m=>!S.cl[mk(m)]).slice(0,3);
@@ -1401,7 +1408,7 @@ const supApi=(fn,body)=>fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{met
 const SUPT={m:[],busy:0,iv:0};
 const supSeen=()=>{try{return +localStorage.getItem('adv_seen')||0}catch(e){return 0}},supSeenSet=v=>{try{localStorage.setItem('adv_seen',String(v))}catch(e){}};
 const supLast=()=>SUPT.m.reduce((a,x)=>x.s=='admin'?Math.max(a,Date.parse(x.t)||0):a,0);
-const supBadge=()=>{const u=SUPT.m.length&&supLast()>supSeen()&&T!='sup';document.querySelectorAll('.dots,#nav [data-v=sup]').forEach(e=>e.classList.toggle('ping',!!u))};
+const supBadge=()=>{const u=SUPT.m.length&&supLast()>supSeen()&&T!='sup',n=newsUnread()&&T!='news';document.querySelectorAll('.dots').forEach(e=>e.classList.toggle('ping',!!(u||n)));document.querySelectorAll('#nav [data-v=sup]').forEach(e=>e.classList.toggle('ping',!!u));document.querySelectorAll('#nav [data-v=news]').forEach(e=>e.classList.toggle('ping',!!n))};
 const supThread=()=>(SUPT.m.length?'':'<div class="sb a">Bonjour 👋 Décris-nous ton souci (où, quand, ce que tu faisais) : on te répond ici, dans l’appli.</div>')+SUPT.m.map(x=>'<div class="sb '+(x.s=='admin'?'a':'u')+'">'+supEsc(x.b)+'<small>'+(x.s=='admin'?'Support · ':'')+new Date(x.t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</small></div>').join('');
 function supDraw(sc){const el=$('#sth');if(!el)return;const bot=el.scrollHeight-el.scrollTop-el.clientHeight<60;el.innerHTML=supThread();if(sc||bot)el.scrollTop=el.scrollHeight}
 async function supFetch(){if(!supOn())return;try{const r=await supApi('sup_fetch',{p_token:supTid()});if(Array.isArray(r)){const n=r.length!=SUPT.m.length;SUPT.m=r;if(T=='sup'){supSeenSet(Math.max(supSeen(),supLast()));supDraw(n)}supBadge()}}catch(e){}}
@@ -1409,6 +1416,19 @@ function supEnter(){supDraw(1);supFetch();clearInterval(SUPT.iv);SUPT.iv=setInte
 V.sup=()=>!supOn()?V.supMail():`<h2>🛟 Support</h2><div class="box"><div id="sth" class="sth"></div><div class="sg" id="scat" style="margin:6px 0 10px" ${SUPT.m.length?'hidden':''}>${SUPC.map(q=>`<button class="${q[0]==SUP.c?'on':''}" data-a="supc" data-v="${q[0]}">${q[1]}</button>`).join('')}</div><textarea id="sm" rows="3" maxlength="1500" placeholder="Écris ton message…" style="width:100%">${supEsc(SUP.m)}</textarea><div class="row" style="margin-top:10px"><button class="btn go f" data-a="supsend">Envoyer ➤</button></div><p class="sm" style="margin:10px 0 0">Ton message et des infos techniques (version, appareil) sont enregistrés pour pouvoir te répondre. Ne mets pas d’informations personnelles sensibles.</p><p class="sm" style="margin:6px 0 0"><a href="mailto:${SUPM}" style="color:var(--go)">Ou écris-nous par e-mail</a></p></div>`;
 setTimeout(()=>{if(supOn())try{if(localStorage.getItem('adv_sup1'))supFetch()}catch(e){}},3000);
 setInterval(()=>{if(!supOn()||document.hidden||T=='sup')return;try{if(!localStorage.getItem('adv_sup1'))return}catch(e){return}supFetch()},45000);
+/* ===== ACTUALITÉS (publiées depuis admin.html) ===== */
+const NEWS={l:[]};try{NEWS.l=JSON.parse(localStorage.getItem('adv_news')||'[]')}catch(e){}
+const nClub=()=>window.CLUBDATA&&CLUBDATA.key?CLUBDATA.key:'asse',nList=()=>NEWS.l.filter(n=>!n.club||n.club==nClub()),nTs=n=>Date.parse(n.created_at)||0;
+const nSeen=()=>{try{return +localStorage.getItem('adv_nseen')||0}catch(e){return 0}},nTop=()=>nList().reduce((a,n)=>Math.max(a,nTs(n)),0),newsUnread=()=>nTop()>nSeen();
+const newsSeen=()=>{try{localStorage.setItem('adv_nseen',String(nTop()))}catch(e){}};
+const nTx=t=>supEsc(t).replace(/(https?:\/\/[^\s<>"'`]+)/g,'<a href="$1" target="_blank" rel="noopener noreferrer" style="color:var(--go);text-decoration:underline">$1</a>');
+const nDate=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+const newsHtml=()=>{const L=nList().sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||nTs(b)-nTs(a));return L.length?L.map(n=>`<div class="box nw${n.pinned?' pin':''}"><div class="nwh"><span class="nwe">${supEsc(n.emoji||'📰')}</span><div class="f"><b>${n.pinned?'📌 ':''}${supEsc(n.title)}</b><small>${nDate(n.created_at)}</small></div></div>${n.body?`<p class="nwb">${nTx(n.body)}</p>`:''}</div>`).join(''):'<div class="box"><p class="sm" style="margin:0">Aucune actualité pour le moment. Reviens vite ! 💚</p></div>'};
+const newsBan=()=>{if(!newsUnread())return '';const n=nList().sort((a,b)=>nTs(b)-nTs(a))[0];return n?`<div class="box nb" data-a="tab" data-v="news"><span class="nwe">${supEsc(n.emoji||'📰')}</span><div class="f"><b>${supEsc(n.title)}</b><small>Nouveau · appuie pour lire</small></div><span style="font-size:22px">›</span></div>`:''};
+V.news=()=>`<h2>📰 Actualités</h2><div id="nws">${newsHtml()}</div>`;
+async function newsFetch(){if(!supOn())return;try{const r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/news?select=id,title,body,emoji,pinned,club,created_at&published=eq.true&order=created_at.desc&limit=40',{headers:{apikey:SUPA.key}});if(!r.ok)return;const l=await r.json();if(!Array.isArray(l))return;NEWS.l=l;try{localStorage.setItem('adv_news',JSON.stringify(l))}catch(e){}
+if(T=='news'){newsSeen();const e=$('#nws');if(e)e.innerHTML=newsHtml()}const b=$('#nbn');if(b)b.innerHTML=newsBan();supBadge()}catch(e){}}
+setTimeout(newsFetch,2500);setInterval(()=>{if(!document.hidden)newsFetch()},300000);
 function mOffers(){const d=today();if(!S.mk||S.mk.date!=d)S.mk={date:d,b:[]};const g=rng(hs(d)),W=[30,28,20,12,7,2.5,.5],o=[];for(let i=0;o.length<8&&i<200;i++){let x=g()*100,r=0;for(;r<6;r++){x-=W[r];if(x<=0)break}const L=BR[r],id=L[Math.floor(g()*L.length)];if(!o.includes(id))o.push(id)}return o}
 V.mkt=()=>{const o=mOffers(),dups=CARDS.filter(c=>(S.cards[c.id]||0)>1&&!isF(c.id)),nd=dups.reduce((a,c)=>a+S.cards[c.id]-1,0),val=dups.reduce((a,c)=>a+(S.cards[c.id]-1)*sell(c),0),all=CARDS.reduce((a,c)=>a+(S.cards[c.id]||0)*sell(c),0),top=CARDS.filter(c=>S.cards[c.id]).sort((a,b)=>sell(b)-sell(a)).slice(0,6);
 return `<div class="box"><b>🏪 Marché</b><p class="sm">Marché local, sans échange en ligne. Les offres changent chaque jour. Prix d’achat = 3 × l’estimation, revente = estimation.</p></div>
@@ -1426,7 +1446,7 @@ function render(keep){document.documentElement.dataset.theme=S.theme;document.bo
 $('#hd').innerHTML=`<img src="${LOGO}" class="lg" alt=""><b>L’ATELIER DES VERTS</b><span>🪙 ${S.coins}</span><span>📦 ${tot()}</span><span class="dots" data-a="menu" aria-label="Menu">⋮</span>`;
 $('#bb').innerHTML=[['pro','👤','Profil','tab'],['col','🗂️','Collection','tab'],['home','🏠','Accueil','tab'],['mkt','🏪','Marché','tab'],['set','⚙️','Réglages','set']].map(t=>`<button class="${t[3]=='tab'&&T==t[0]?'on':''}${t[0]=='home'?' hm':''}" data-a="${t[3]}"${t[3]=='tab'?` data-v="${t[0]}"`:''}><span>${t[1]}</span>${t[2]}</button>`).join('');
 $('#nav').innerHTML=TABS.filter(t=>!['home','pro','col','mkt'].includes(t[0])).map(t=>`<button class="${T==t[0]?'on':''}" data-a="tab" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
-$('#app').innerHTML=V[T]();try{if(T=='sup'&&supOn())supEnter();else clearInterval(SUPT.iv);supBadge()}catch(_){}if(T=='col')grid();if(T=='all')allGrid();const f=$('#pf');if(f)f.onchange=avatar;if(!keep)scrollTo(0,0)}
+$('#app').innerHTML=V[T]();try{if(T=='sup'&&supOn())supEnter();else clearInterval(SUPT.iv);if(T=='news'){newsSeen();newsFetch()}supBadge()}catch(_){}if(T=='col')grid();if(T=='all')allGrid();const f=$('#pf');if(f)f.onchange=avatar;if(!keep)scrollTo(0,0)}
 /* ===== onglet « Toutes les cartes » ===== */
 const AC_N=40;let AQ={q:'',r:'',p:'',s:'id',pg:0};
 V.all=()=>{const o=(a,f)=>a.map(x=>`<option value="${x[0]}" ${String(AQ[f])===String(x[0])?'selected':''}>${x[1]}</option>`).join('');
@@ -1598,7 +1618,7 @@ const isF=id=>!!(S.fv&&S.fv[id]);
 function pity(b,ids){S.pt=S.pt||0;if(!ids.some(i=>CARDS[i].r>=2)&&S.pt>=4)ids[ids.length-1]=draw({...b,m:Math.max(b.m||0,2)},true,ids.slice(0,-1));S.pt=ids.some(i=>CARDS[i].r>=2)?0:S.pt+1}
 A.gift=()=>{if(S.gift==today())return;const n=(S.gift==yd()&&S.st?S.st.n:0)+1,c=20*Math.min(n,7);S.st={n};S.gift=today();S.bx.classic++;gain(c);let m='🎁 +1 booster · +'+c+' 🪙 · série '+n+' 🔥';if(n%7==0){S.bx.geoffroy++;m='🎁 Série de '+n+' jours ! +1 Booster Prestige offert'}save();render(1);toast(m)};
 const stkH=()=>`<div style="height:12px"></div><div class="box stk"><b>🔥 ${stk()}</b><div class="f"><b>Série de connexion</b><p class="sm" style="margin:2px 0 0">Récupère ton cadeau chaque jour : bonus croissant, et un booster Prestige tous les 7 jours.</p></div></div>`;
-{const o=V.home;V.home=()=>o().replace('<h2>Progression de la collection</h2>','<div style="height:12px"></div>'+fpBox()+stkH()+'<h2>Progression de la collection</h2>')}
+{const o=V.home;V.home=()=>`<div id="nbn">${newsBan()}</div>`+o().replace('<h2>Progression de la collection</h2>','<div style="height:12px"></div>'+fpBox()+stkH()+'<h2>Progression de la collection</h2>')}
 A.fav=v=>{S.fv=S.fv||{};if(S.fv[v])delete S.fv[v];else if(S.cards[v])S.fv[v]=1;save();insp(+v);render(1)};
 A.share=async v=>{const c=CARDS[v],tx='J’ai la carte « '+c.n+' » ('+RAR[c.r][0]+') dans L’Atelier des Verts ! ⚽💚',u=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:'L’Atelier des Verts',text:tx,url:u});else{await navigator.clipboard.writeText(tx+' '+u);toast('Texte copié 📋')}}catch(e){}};
 {const o=V.box;V.box=()=>fpBox()+`<div style="height:12px"></div><div class="box"><b>🍀 Chance garantie</b><p class="sm" style="margin:2px 0 0">Après 4 boosters sans carte Rare ou mieux, le suivant en contient une. Série actuelle : ${Math.min(S.pt||0,4)}/4</p></div><div style="height:12px"></div>`+o()}
