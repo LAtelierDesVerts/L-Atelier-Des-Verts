@@ -1,57 +1,93 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Règles de confidentialité – L’Atelier des Verts</title>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Règles de confidentialité · L’Atelier des Verts</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06120b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark}
-body{font:16px/1.6 system-ui,-apple-system,Roboto,sans-serif;max-width:720px;margin:0 auto;padding:20px;background:#06120b;color:#eef6ef}
-h1{color:#e0b73a;font-size:24px}h2{color:#e0b73a;font-size:18px;margin-top:28px}
-a{color:#55dc86}.sm{color:#8fae98;font-size:14px}
-@media (prefers-color-scheme:light){body{background:#eef5ee;color:#0b1a10}h1,h2{color:#8a6a10}a{color:#0e7a35}.sm{color:#4d6a56}}
-</style>
-</head>
-<body>
+:root{--bg:#06120b;--bg2:#0d2216;--tx:#eef6ef;--mu:#a9c0b0;--go:#e0b73a;--gr:#17a24a;--line:rgba(224,183,58,.35)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(120% 60% at 50% 0,#0f2e1b 0,var(--bg) 60%) fixed;color:var(--tx);font:16px/1.6 "Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) 0 calc(env(safe-area-inset-bottom,0) + 24px)}
+.wrap{max-width:720px;margin:auto;padding:18px 18px 8px}
+.back{display:inline-block;margin:6px 0 14px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:var(--go);text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.05)}
+h1{font-family:"Bebas Neue","Outfit",Impact,sans-serif;font-weight:400;font-size:44px;line-height:1.05;letter-spacing:2px;text-transform:uppercase;margin:6px 0 4px}
+.maj{color:var(--mu);font-size:14px;margin:0 0 18px}
+.lead{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 6px}
+h2{font-family:"Bebas Neue","Outfit",Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:1.5px;text-transform:uppercase;color:var(--go);margin:30px 0 8px;display:flex;align-items:center;gap:10px}
+h2:after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--go),transparent)}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:22px}li{margin:6px 0}
+b{font-weight:800}
+a{color:var(--go)}
+.box{background:var(--bg2);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 16px;margin:10px 0}
+.box b{color:var(--go)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+th{color:var(--go);font-size:12.5px;letter-spacing:.8px;text-transform:uppercase}
+.tw{overflow-x:auto}
+.foot{color:var(--mu);font-size:13.5px;text-align:center;margin-top:30px}
+</style></head><body><div class="wrap">
+
+<a class="back" href="index.html">← Retour au jeu</a>
 <h1>Règles de confidentialité</h1>
-<p class="sm">L’Atelier des Verts · Dernière mise à jour : 29 novembre 2026</p>
+<p class="maj">L’Atelier des Verts · Dernière mise à jour : 5 décembre 2026</p>
 
-<p>L’Atelier des Verts est un jeu de cartes à collectionner gratuit, créé par un fan. Cette page explique quelles données le jeu utilise et pourquoi.</p>
+<div class="lead"><b>En bref :</b> ta progression est enregistrée sur ton téléphone. Nous n’avons pas de compte à créer et nous ne vendons aucune donnée. Les seules données qui nous parviennent sont celles que tu choisis d’envoyer : une sauvegarde dans ton propre Google Drive, ou un message au Support.</div>
 
-<h2>Données stockées sur ton appareil</h2>
-<p>Ta progression (cartes, pièces, boosters, réglages, photos et avatar que tu ajoutes) est enregistrée dans le navigateur de ton appareil (stockage local). Ces données restent sur ton appareil tant que tu n’utilises pas la connexion Google.</p>
+<h2>1. Qui est responsable ?</h2>
+<p>Le jeu « L’Atelier des Verts » est édité par <b>L’Atelier des Verts</b>. Pour toute question sur tes données, écris-nous à
+<a href="mailto:Contact.latelierdesverts.off@gmail.com">Contact.latelierdesverts.off@gmail.com</a>.</p>
 
-<h2>Connexion avec Google (facultative)</h2>
-<p>Si tu choisis de te connecter avec Google, le jeu demande l’accès à :</p>
+<h2>2. Ce qui reste sur ton appareil</h2>
+<p>Ta progression (cartes, pièces, boosters, trophées, réglages, pseudo, photo de profil si tu en choisis une) est enregistrée <b>dans le navigateur de ton appareil</b> (stockage local). Elle ne nous est pas envoyée. Si tu effaces les données du navigateur ou si tu utilises « Réinitialiser » dans les Réglages, elle est supprimée, sauf si tu as une sauvegarde.</p>
+
+<h2>3. Connexion Google et synchronisation (facultatif)</h2>
+<p>Si tu touches « Synchroniser » et que tu te connectes avec Google, le jeu enregistre une copie de ta progression dans un <b>dossier privé de l’application, dans ton propre Google Drive</b> (fichier « atelier-des-verts.json »). Nous n’avons pas accès à ce dossier : seul ton compte Google y accède, via ton navigateur.</p>
+<p>Pour cela, le jeu demande à Google trois autorisations : écrire dans ce dossier privé de l’application, et lire ton nom/photo et ton adresse e-mail pour afficher ton compte dans le jeu. Ces informations ne sont pas envoyées à nos serveurs.</p>
+<p>Tu peux t’arrêter à tout moment avec « Se déconnecter » dans les Réglages. Pour retirer l’accès et supprimer la sauvegarde, va dans ton compte Google : <i>Sécurité → Connexion via Google / Applications tierces</i>, choisis L’Atelier des Verts, puis supprime l’accès et les données cachées de l’application.</p>
+
+<h2>4. Le Support en ligne</h2>
+<p>Quand tu écris dans l’onglet <b>Support</b>, ces informations sont envoyées et enregistrées sur notre base de données, hébergée par <b>Supabase</b> (région Europe), pour que nous puissions te répondre :</p>
 <ul>
-<li>ton <b>nom</b>, ton <b>adresse e-mail</b> et ta <b>photo de profil</b>, uniquement pour afficher ton compte dans les Réglages ;</li>
-<li>un <b>dossier privé et caché de ton Google Drive</b> propre à l’application, dans lequel le jeu enregistre un seul fichier : ta sauvegarde de progression. Le jeu n’a pas accès à tes autres fichiers Drive.</li>
+<li>le contenu de ton message et de nos réponses ;</li>
+<li>le type de message choisi (par exemple bug ou suggestion) et le club sélectionné ;</li>
+<li>des informations techniques ajoutées automatiquement : version du jeu, nombre de cartes possédées, taille et qualité d’écran, et identifiant technique de ton navigateur (modèle d’appareil et version) ;</li>
+<li>un <b>identifiant aléatoire</b> créé sur ton appareil, qui relie ta conversation à cet appareil. Il ne contient ni ton nom ni ton e-mail.</li>
+</ul>
+<div class="box"><b>Important :</b> n’écris pas d’informations personnelles sensibles dans le Support (mot de passe, adresse postale, numéro de téléphone, coordonnées bancaires, etc.). Nous n’en avons pas besoin.</div>
+<p>Seul l’administrateur du jeu peut lire les messages. Un joueur ne peut voir que sa propre conversation. Les messages sont conservés le temps nécessaire pour te répondre et améliorer le jeu. Tu peux demander leur suppression à tout moment (voir la section 8). Si tu supprimes les données de ton navigateur, tu perds l’identifiant qui te permet de retrouver ta conversation.</p>
+<p>Si tu préfères, tu peux aussi nous écrire par e-mail ou sur notre page Facebook. Dans ce cas, c’est la politique de ces services qui s’applique à ton message.</p>
+
+<h2>5. Services extérieurs utilisés par le jeu</h2>
+<p>Quand tu joues, ton navigateur contacte certains services pour afficher des éléments du jeu. Ces services voient forcément ton adresse IP, comme n’importe quel site web :</p>
+<div class="tw"><table>
+<tr><th>Service</th><th>Pourquoi</th></tr>
+<tr><td>Wikipédia / Wikimedia Commons</td><td>Récupérer les photos des joueurs et des lieux affichées sur les cartes. Aucune information sur toi n’est envoyée, seulement le nom recherché.</td></tr>
+<tr><td>Google Fonts</td><td>Charger les polices du jeu.</td></tr>
+<tr><td>Google (connexion et Drive)</td><td>Seulement si tu actives la synchronisation (section 3).</td></tr>
+<tr><td>Supabase</td><td>Seulement si tu utilises le Support (section 4).</td></tr>
+<tr><td>GitHub Pages</td><td>Héberge les fichiers du jeu. GitHub peut enregistrer des journaux techniques de visite.</td></tr>
+</table></div>
+<p>Le jeu contient un lien vers notre page Facebook : quand tu le touches, tu quittes le jeu et les règles de Facebook s’appliquent.</p>
+
+<h2>6. Ce que nous ne faisons pas</h2>
+<ul>
+<li>Nous ne vendons ni ne louons tes données.</li>
+<li>Nous n’affichons pas de publicités dans le jeu.</li>
+<li>Nous ne te demandons ni ton âge, ni ton adresse, ni ton numéro de téléphone.</li>
 </ul>
 
-<h2>Utilisation des données</h2>
-<p>Ces données servent uniquement à te connecter et à synchroniser ta progression entre tes appareils. Elles ne sont ni vendues, ni partagées avec des tiers, ni utilisées pour de la publicité ou du profilage. Le jeu n’utilise aucun serveur propre : tes données vont directement de ton appareil à ton compte Google.</p>
-<p>L’utilisation par L’Atelier des Verts des informations reçues des API Google respecte la <a href="https://developers.google.com/terms/api-services-user-data-policy">politique de Google sur les données utilisateur des services d’API</a>, y compris les exigences d’utilisation limitée.</p>
+<h2>7. Enfants</h2>
+<p>Le jeu ne collecte pas de données personnelles de façon automatique. Si tu es mineur, demande l’accord d’un parent avant de te connecter à Google ou d’écrire au Support.</p>
 
-<h2>Mode hors ligne et installation</h2>
-<p>Le jeu peut être installé sur l’écran d’accueil et fonctionner sans connexion : ses fichiers sont alors conservés dans le cache de ton navigateur. Aucune donnée personnelle n’y est ajoutée.</p>
+<h2>8. Tes droits</h2>
+<p>Conformément au RGPD, tu peux demander l’accès à tes données, leur correction, leur suppression, ou t’opposer à leur utilisation. Pour les messages du Support, écris-nous à
+<a href="mailto:Contact.latelierdesverts.off@gmail.com">Contact.latelierdesverts.off@gmail.com</a> en indiquant, si possible, la date et le début de ton message pour que nous retrouvions ta conversation. Si tu estimes que tes droits ne sont pas respectés, tu peux aussi saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
 
-<h2>Cookies et mesure d’audience</h2>
-<p>Le jeu n’utilise aucun outil de mesure d’audience ni de publicité.</p>
+<h2>9. Modifications</h2>
+<p>Nous pouvons mettre à jour ces règles quand le jeu évolue. La date de dernière mise à jour est indiquée en haut de la page.</p>
 
-<h2>Supprimer tes données</h2>
-<ul>
-<li>Dans le jeu : Réglages &gt; Compte Google &gt; <b>Se déconnecter</b> arrête la synchronisation.</li>
-<li>Pour retirer l’accès et supprimer la sauvegarde du Drive : rends-toi sur <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, choisis L’Atelier des Verts, puis supprime l’accès et les données associées.</li>
-<li>Pour effacer les données locales : Réglages &gt; Zone sensible &gt; <b>Réinitialiser</b>, ou vide les données du site dans ton navigateur.</li>
-</ul>
-
-<h2>Enfants</h2>
-<p>Le jeu ne collecte pas sciemment de données sur les enfants de moins de 13 ans.</p>
-
-<h2>Contact</h2>
-<p>Pour toute question : <a href="mailto:contact.latelierdesverts.off@gmail.com">contact.latelierdesverts.off@gmail.com</a></p>
-
-<p class="sm">Ces règles peuvent évoluer ; la date de mise à jour est indiquée en haut de la page.</p>
-<p><a href="./">← Retour au jeu</a> · <a href="terms.html">Conditions d’utilisation</a></p>
-</body>
-</html>
+<p class="foot">💚 L’Atelier des Verts</p>
+</div></body></html>
