@@ -85,7 +85,7 @@ input,select,textarea{font:inherit;background:var(--bg2);color:var(--tx);border:
 .card::before,.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4}
 .card::before{opacity:.3;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 .card::after{mix-blend-mode:soft-light;background:radial-gradient(circle at var(--sx,50%) var(--sy,35%),rgba(255,255,255,.55),rgba(255,255,255,0) 40%)}
-.card:not(.r0):not(.r1)::before{opacity:.28;mix-blend-mode:overlay;background-image:repeating-linear-gradient(115deg,rgba(255,80,120,.55) 0,rgba(255,220,80,.5) 7%,rgba(80,255,170,.5) 14%,rgba(80,170,255,.55) 21%,rgba(190,100,255,.55) 28%,rgba(255,80,120,.55) 35%);background-size:300% 300%;background-repeat:no-repeat;background-position:clamp(0%,var(--sx,50%),100%) clamp(0%,var(--sy,50%),100%);}
+.card:not(.r0):not(.r1)::before{opacity:.28;mix-blend-mode:overlay;background-image:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.7) 46%,rgba(255,236,176,.55) 53%,transparent 70%);background-size:300% 300%;background-repeat:no-repeat;background-position:clamp(0%,var(--sx,50%),100%) clamp(0%,var(--sy,50%),100%);}
 .r2::before{opacity:.18!important}.r3::before{opacity:.26!important}
 .r4::before,.r5::before,.r6::before{opacity:.34!important}
 .card.back::before{opacity:.35;mix-blend-mode:soft-light}
@@ -451,19 +451,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .nxb{margin:10px 0 0;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.5}
 .nxc.nxp{border-color:var(--go)!important}
 
-/* ===== CARTES BRILLANTES : foil holographique + paillettes (vue détail et ouverture de booster) ===== */
-.fl .card:not(.r0):not(.r1)::before,.rv .card:not(.r0):not(.r1)::before{
- mix-blend-mode:color-dodge!important;opacity:.3!important;filter:saturate(1.5);
- background-image:repeating-linear-gradient(115deg,rgba(255,80,120,.8) 0,rgba(255,220,80,.75) 7%,rgba(80,255,170,.75) 14%,rgba(80,170,255,.8) 21%,rgba(190,100,255,.8) 28%,rgba(255,80,120,.8) 35%),radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.7px),radial-gradient(circle,rgba(255,255,255,.8) 0 .8px,transparent 1.4px)!important;
- background-size:300% 300%,31px 37px,19px 23px!important;background-repeat:no-repeat,repeat,repeat!important;
- background-position:clamp(0%,var(--sx,50%),100%) clamp(0%,var(--sy,50%),100%),calc(var(--sx,50%)*.9) calc(var(--sy,50%)*.9),calc(var(--sx,50%)*-.7) calc(var(--sy,50%)*-.7)!important}
-.fl .card.r2:not(.r0):not(.r1)::before,.rv .card.r2:not(.r0):not(.r1)::before{opacity:.24!important}
-.fl .card.r3:not(.r0):not(.r1)::before,.rv .card.r3:not(.r0):not(.r1)::before{opacity:.32!important}
-.fl .card.r4:not(.r0):not(.r1)::before,.rv .card.r4:not(.r0):not(.r1)::before{opacity:.4!important}
-.fl .card.r5:not(.r0):not(.r1)::before,.rv .card.r5:not(.r0):not(.r1)::before,.fl .card.r6:not(.r0):not(.r1)::before,.rv .card.r6:not(.r0):not(.r1)::before{opacity:.5!important}
-.fl .card::after,.rv .card::after{mix-blend-mode:soft-light!important;background:radial-gradient(circle at var(--sx,50%) var(--sy,35%),rgba(255,255,255,.5),rgba(255,255,255,0) 44%)!important}
-.fl .card:not(.r0):not(.r1) .shine,.rv .card:not(.r0):not(.r1) .shine{opacity:1}
-.eco .fl .card::before,.eco .rv .card::before,.tex-off .fl .card::before,.tex-off .rv .card::before{display:none!important}
+/* ===== CARTES : reflet lumineux doux, sans arc-en-ciel ===== */
+.card:not(.r0):not(.r1)::before{
+ background-image:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.7) 46%,rgba(255,236,176,.55) 53%,transparent 70%);
+ background-size:260% 100%;background-repeat:no-repeat;
+ background-position:clamp(0%,var(--sx,50%),100%) 0;filter:none}
 
 /* ===== ÉCRAN DE BIENVENUE v2 ===== */
 .wl2{width:100%;max-width:420px;margin:auto;text-align:center;font-family:"Outfit","Inter",system-ui,sans-serif}
@@ -488,6 +480,47 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @keyframes wl2sh{0%{left:-60%}60%,100%{left:130%}}
 @media (prefers-reduced-motion:reduce){.wl2 *,.wl2 *:after{animation:none!important}}
 .eco .wl2 *,.eco .wl2 *:after{animation:none!important}
+
+
+.faq summary{cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'＋';float:right;opacity:.6}.faq[open] summary:after{content:'－'}
+
+.cj{display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:12px}.cj .f{flex:1;min-width:0}.cje{font-size:26px;line-height:1}
+.cj small{display:block;opacity:.65;font-size:12px}.cj b{display:block;margin:1px 0}
+
+/* ===== BARRE DU BAS v2 : dock flottant, onglet actif en capsule dorée ===== */
+#bb{display:flex!important;align-items:center;gap:4px;padding:6px!important;border-radius:30px!important;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;border:1px solid rgba(224,183,58,.28)!important;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01)),#08160f!important;box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)!important}
+:root[data-theme=light] #bb{background:#fff!important}
+#bb button,#bb .hm{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:48px;padding:0!important;border-radius:24px;font-size:0!important;letter-spacing:0;color:var(--mu);transform:none!important;position:relative;white-space:nowrap}
+#bb button span,#bb .hm span,#bb .hm.on span{display:flex;width:auto!important;height:auto!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;font-size:23px!important;line-height:1;filter:none!important}
+#bb button.on,#bb .hm.on{flex:2.3;font-size:12.5px!important;font-weight:800;color:#2a1d00;background:var(--gg);box-shadow:0 6px 16px rgba(214,166,44,.45),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.15);animation:dkpop .28s cubic-bezier(.2,1.2,.3,1)}
+#bb button.on span,#bb .hm.on span{font-size:21px!important}
+#bb button:active{transform:scale(.94)!important}
+@keyframes dkpop{from{transform:scale(.88);opacity:.6}}
+.eco #bb button.on{animation:none}
+
+/* ===== PROFIL PUBLIC & CLASSEMENT ===== */
+.ppx-box{margin:14px 0 4px;padding:14px;border-radius:20px;border:1px solid var(--hl);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),var(--gl)}
+.ppx-line{display:flex;align-items:center;gap:12px}.ppx-line .f{flex:1;min-width:0}.ppx-line b{display:block;font-size:15px}.ppx-line small{display:block;opacity:.7;font-size:12px;margin-top:1px}
+.ppx-ic{width:42px;height:42px;flex:none;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(224,183,58,.14);border:1px solid rgba(224,183,58,.35)}
+.ppx-sw{width:52px;height:30px;flex:none;border-radius:99px;border:0;padding:3px;background:rgba(255,255,255,.2);transition:background .2s}
+.ppx-sw i{display:block;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .22s cubic-bezier(.2,.9,.3,1)}
+.ppx-sw.on{background:var(--gr)}.ppx-sw.on i{transform:translateX(22px)}
+.ppx-av{--s:44px;width:var(--s);height:var(--s);flex:none;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:"Bebas Neue","Outfit",Impact,sans-serif;font-size:calc(var(--s)*.5);line-height:1;color:#fff;background:linear-gradient(135deg,hsl(var(--h),60%,46%),hsl(calc(var(--h) + 40),60%,28%));box-shadow:0 0 0 2px rgba(224,183,58,.7),0 4px 10px rgba(0,0,0,.35)}
+.ppx{width:100%;max-width:380px;margin:auto;text-align:center}
+.ppx-hero{padding:22px 14px 16px;border-radius:24px;border:1px solid var(--hl);background:radial-gradient(120% 90% at 50% 0,rgba(224,183,58,.22),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02)),var(--gl);animation:wl2up .5s ease both}
+.ppx-hero h3{margin:10px 0 6px;font-family:"Bebas Neue","Outfit",Impact,sans-serif;font-weight:400;font-size:34px;letter-spacing:2px;background:var(--gg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;word-break:break-word}
+.ppx-pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.ppx-pills span{font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.1);color:var(--tx)}.ppx-pills .go{background:var(--gg);color:#2a1d00}
+.ppx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ppx-grid>div{padding:12px 8px;border-radius:16px;border:1px solid var(--hl);background:var(--gl);animation:wl2up .5s ease .12s both}.ppx-grid b{display:block;font-size:20px;font-weight:800}.ppx-grid em{font-style:normal;font-size:13px;opacity:.6;font-weight:600}.ppx-grid small{display:block;margin-top:2px;font-size:11.5px;opacity:.7}
+.ppx-bar{height:7px;border-radius:7px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}.ppx-bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--gr),var(--go))}
+.ppx-h{margin:16px 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;font-weight:800}
+.ppx-cs{display:flex;gap:8px}.ppx-c{flex:1;min-width:0;padding:10px 6px;border-radius:14px;border:1.5px solid var(--c);background:linear-gradient(180deg,rgba(255,255,255,.08),transparent),var(--gl);animation:wl2up .5s ease .25s both}.ppx-c i{display:block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--c);text-transform:uppercase}.ppx-c b{display:block;margin-top:4px;font-size:12.5px;line-height:1.2;word-break:break-word}
+.plx-r{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;border-radius:16px;border:1px solid var(--hl);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),var(--gl);cursor:pointer}.plx-r.me{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}
+.plx-r .f{flex:1;min-width:0}.plx-r b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plx-r small{display:block;opacity:.65;font-size:12px}
+.plx-k{width:28px;text-align:center;font-weight:900;font-size:16px;flex:none}.plx-s{text-align:right}.plx-s b{font-size:18px}
+.plx-sk{height:62px;margin-bottom:8px;border-radius:16px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:plxsk 1.2s linear infinite}@keyframes plxsk{to{background-position:-200% 0}}
+.eco .ppx-hero,.eco .ppx-grid>div,.eco .ppx-c,.eco .plx-sk{animation:none}
 </style></head><body>
 <div id="intro" aria-hidden="true" role="presentation"><div class="iv-bg"></div><div class="iv-grass"></div><i class="iv-beam" style="--r:-27deg;--d:.1s"></i><i class="iv-beam" style="--r:0deg;--d:.3s;opacity:.4"></i><i class="iv-beam" style="--r:27deg;--d:.5s"></i><div class="iv-stage"><div class="iv-hero"><svg class="iv-circ" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" pathLength="1"/></svg><div class="iv-glow"></div><div class="iv-crest"><div class="iv-rise"><img id="ivLogo" alt=""><span class="iv-glint"></span></div></div></div><div class="iv-txt"><div class="iv-title"><span class="iv-w"><b style="--d:1s">L’Atelier</b></span><span class="iv-w"><b style="--d:1.12s">des</b></span><span class="iv-w"><b style="--d:1.24s">Verts</b></span></div><p class="iv-sub">Ultimate Card Collection</p><div class="iv-bar"><i></i></div></div></div><div class="iv-fx"></div></div>
 <script>(function(){var el=document.getElementById('intro');if(!el)return;try{if(sessionStorage.getItem('adv_intro')){el.parentNode.removeChild(el);return}}catch(e){}window.__IV={el:el};setTimeout(function(){var e=document.getElementById('intro');if(e&&e.parentNode)e.parentNode.removeChild(e)},9000)})()</script>
@@ -1427,7 +1460,7 @@ if(a){const L=albL(a),n=L.filter(c=>S.cards[c.id]).length;return `<button class=
 return `<div class="box"><div class="row"><b class="f">📖 Mon album</b><span>${uq()} / ${CARDS.length}</span></div><div class="bar"><i style="width:${prog()}%"></i></div><p class="sm" style="margin:0">Chaque carte a une seule place. Termine un album pour gagner des pièces.</p></div><div class="g2">${ALB.map(a=>{const L=albL(a),n=L.filter(c=>S.cards[c.id]).length,p=n/L.length*100;return `<div class="box albc"><button class="albh" data-a="albo" data-v="${a[0]}"><i>${a[1]}</i><b>${a[2]}</b><span class="sm">${n} / ${L.length}${p>=100?' ✅':''}</span></button><div class="bar"><i style="width:${p}%"></i></div><div class="albr">${MS.map(m=>{const k='b_'+a[0]+'_'+m[0],ok=p>=m[0],got=S.cl[k];return `<button class="btn ${got?'gh':'go'}" data-a="aclaim" data-v="${a[0]}|${m[0]}" ${ok&&!got?'':'disabled'}>${m[0]}% ${got?'✔':'+'+m[1]}</button>`}).join('')}</div></div>`}).join('')}</div>`}
 /* VUES */
 let T='home',F={q:'',dec:'',r:'',p:'',s:'id',v:'own',n:30},AL=null,AN=30;
-const TABS=[['home','🏠','Accueil'],['col','🗂️','Collection'],['all','🃏','Toutes les cartes'],['box','📦','Boosters'],['mkt','🏪','Marché'],['alb','📖','Album'],['mis','🎯','Défis'],['pro','👤','Profil'],['news','📰','Actualités'],['sup','🛟','Support'],['ctc','✉️','Contact']];
+const TABS=[['home','🏠','Accueil'],['col','🗂️','Collection'],['all','🃏','Toutes les cartes'],['box','📦','Boosters'],['mkt','🏪','Marché'],['alb','📖','Album'],['mis','🎯','Défis'],['pro','👤','Profil'],['plr','👥','Joueurs'],['news','📰','Actualités'],['sup','🛟','Support'],['ctc','✉️','Contact']];
 const prog=()=>Math.round(uq()/CARDS.length*10000)/100;
 const V={
 home(){const gift=S.gift!=today(),ms=M.filter(m=>!S.cl[mk(m)]).slice(0,3);
@@ -1462,9 +1495,37 @@ const supThread=()=>(SUPT.m.length?'':'<div class="sb a">Bonjour 👋 Décris-no
 function supDraw(sc){const el=$('#sth');if(!el)return;const bot=el.scrollHeight-el.scrollTop-el.clientHeight<60;el.innerHTML=supThread();if(sc||bot)el.scrollTop=el.scrollHeight}
 async function supFetch(){if(!supOn())return;try{const r=await supApi('sup_fetch',{p_token:supTid()});if(Array.isArray(r)){const n=r.length!=SUPT.m.length;SUPT.m=r;if(T=='sup'){supSeenSet(Math.max(supSeen(),supLast()));supDraw(n)}supBadge()}}catch(e){}}
 function supEnter(){supDraw(1);supFetch();clearInterval(SUPT.iv);SUPT.iv=setInterval(supFetch,12000)}
+
+const FAQ=[['Comment sauvegarder ma progression ?','Connecte ton compte Google dans les Réglages : ta progression est sauvegardée et tu pourras la retrouver sur un autre téléphone.'],
+['Quand ai-je un booster gratuit ?','Un booster gratuit arrive toutes les 10 minutes, jusqu’à 10 en stock. Tu as aussi un cadeau à récupérer chaque jour.'],
+['Comment gagner des pièces ?','Avec le cadeau du jour, le quiz du jour, les trophées, et en vendant tes doublons.'],
+['Que veulent dire les raretés ?','De la plus fréquente à la plus rare : Commune, Peu commune, Rare, Épique, Légendaire, Icône et Ultimate. Plus une carte est rare, plus elle brille.'],
+['J’ai trouvé un bug ou j’ai une idée','Écris-nous juste au-dessus : on lit tous les messages. Plus tu es précis (où, quand, ce que tu faisais), plus on corrige vite.']];
+const faqH=()=>`<h2 style="margin-top:18px">❓ Questions fréquentes</h2>${FAQ.map(q=>`<details class="box faq"><summary><b>${q[0]}</b></summary><p class="sm" style="margin:8px 0 0">${q[1]}</p></details>`).join('')}<button class="btn go" style="width:100%;margin-top:6px" data-a="sharegame">📣 Partager le jeu à un ami</button>`;
 V.sup=()=>!supOn()?V.supMail():`<h2>🛟 Support</h2><div class="box"><div id="sth" class="sth"></div><div class="sg" id="scat" style="margin:6px 0 10px" ${SUPT.m.length?'hidden':''}>${SUPC.map(q=>`<button class="${q[0]==SUP.c?'on':''}" data-a="supc" data-v="${q[0]}">${q[1]}</button>`).join('')}</div><textarea id="sm" rows="3" maxlength="1500" placeholder="Écris ton message…" style="width:100%">${supEsc(SUP.m)}</textarea><div class="row" style="margin-top:10px"><button class="btn go f" data-a="supsend">Envoyer ➤</button></div><p class="sm" style="margin:10px 0 0">Ton message et des infos techniques (version, appareil) sont enregistrés pour pouvoir te répondre. Ne mets pas d’informations personnelles sensibles.</p><p class="sm" style="margin:6px 0 0"><a href="mailto:${SUPM}" style="color:var(--go)">Ou écris-nous par e-mail</a></p></div>`;
+{const _s=V.sup;V.sup=()=>_s()+faqH()}
 setTimeout(()=>{if(supOn())try{if(localStorage.getItem('adv_sup1'))supFetch()}catch(e){}},3000);
 setInterval(()=>{if(!supOn()||document.hidden||T=='sup')return;try{if(!localStorage.getItem('adv_sup1'))return}catch(e){return}supFetch()},45000);
+/* ===== v3.8 : Carte du jour (accueil) ===== */
+const cjH=()=>{if(!CARDS.length)return '';const g=rng(hs(today()+'cj')),c=CARDS[Math.floor(g()*CARDS.length)],own=!!S.cards[c.id];return `<div class="box cj" data-a="insp" data-v="${c.id}"><span class="cje">⭐</span><div class="f"><small>Carte du jour</small><b>${supEsc(c.n)}</b><small>${RAR[c.r][0]} · ${own?'Tu l’as déjà ✅':'Pas encore dans ta collection'}</small></div><span style="font-size:22px">›</span></div>`};
+/* ===== v3.9 : PROFIL PUBLIC + CLASSEMENT DES JOUEURS (opt-in, via Supabase) ===== */
+const ppHue=n=>Math.abs(hs(String(n)))%360,ppAv=(n,sz)=>`<span class="ppx-av" style="--h:${ppHue(n)};${sz?'--s:'+sz+'px':''}">${supEsc(String(n).trim().charAt(0).toUpperCase()||'?')}</span>`;
+const pubData=()=>{const own=CARDS.filter(c=>S.cards[c.id]),best=own.reduce((m,c)=>Math.max(m,c.r),0),top=own.slice().sort((a,b)=>(b.r-a.r)||(b.nt-a.nt)).slice(0,3).map(c=>[c.n,c.r]),tv=TRV();return{p_token:supTid(),p_pseudo:String(S.name||'Joueur').slice(0,20),p_club:nClub(),p_level:lvl(),p_uniques:uq(),p_total:CARDS.length,p_ncards:Object.values(S.cards).reduce((a,b)=>a+b,0),p_best:best,p_trophies:tv.filter(t=>S.tr&&S.tr[t[0]]).length,p_ntroph:tv.length,p_top:top}};
+const ownView=()=>{const d=pubData();return{own:1,pseudo:d.p_pseudo,club:d.p_club,level:d.p_level,uniques:d.p_uniques,total:d.p_total,best:d.p_best,trophies:d.p_trophies,ntroph:d.p_ntroph,top:d.p_top}};
+let PUBT=0;async function profSync(force){if(!S.pub||!supOn())return;const d=pubData(),h=JSON.stringify(Object.assign({},d,{p_token:0}));if(!force&&(h===S.pubh||Date.now()-PUBT<20000))return;PUBT=Date.now();try{const pid=await supApi('prof_save',d);S.pubh=h;if(typeof pid=='string')S.pid=pid;save()}catch(e){}}
+setInterval(()=>{if(!document.hidden)profSync()},120000);setTimeout(()=>profSync(),7000);
+const pubCardH=()=>`<div class="ppx-box"><div class="ppx-line"><span class="ppx-ic">🌍</span><div class="f"><b>Profil public</b><small>${S.pub?'Visible dans le classement des joueurs':'Montre ta collection aux autres joueurs'}</small></div><button class="ppx-sw${S.pub?' on':''}" data-a="pubtog" aria-label="Activer ou désactiver le profil public"><i></i></button></div>${S.pub?'<div class="row" style="gap:8px;margin-top:12px"><button class="btn gh f" data-a="pubme">👁️ Voir mon profil</button><button class="btn gh f" data-a="tab" data-v="plr">🏅 Classement</button></div>':''}<p class="sm" style="margin:10px 0 0;opacity:.7">Seuls ton pseudo, ton niveau et tes statistiques sont partagés. Jamais ta photo.</p></div>`;
+const rIdx=r=>Math.max(0,Math.min(RAR.length-1,r|0));
+function ppView(p){if(!p)return;const pct=p.total?Math.round(p.uniques/p.total*100):0,rr=RAR[rIdx(p.best)],tp=(Array.isArray(p.top)?p.top:[]).map(x=>{const q=RAR[rIdx(x[1])];return `<div class="ppx-c" style="--c:${q[1]}"><i>${supEsc(q[0])}</i><b>${supEsc(x[0])}</b></div>`}).join('');
+openOv(`<div class="ppx"><div class="ppx-hero">${ppAv(p.pseudo,86)}<h3>${supEsc(p.pseudo)}</h3><div class="ppx-pills"><span class="go">Niveau ${p.level|0}</span><span>${supEsc(CLUBNAMES[p.club]||p.club||'')}</span></div></div><div class="ppx-grid"><div><b>${p.uniques|0}<em>/${p.total|0}</em></b><small>Cartes uniques</small></div><div><b>${pct}%</b><small>Collection</small></div><div><b style="color:${rr[1]}">${rr[0]}</b><small>Meilleure rareté</small></div><div><b>${p.trophies|0}<em>/${p.ntroph|0}</em></b><small>Trophées</small></div></div><div class="ppx-bar"><i style="width:${Math.max(2,Math.min(100,pct))}%"></i></div>${tp?`<div class="ppx-h">Meilleures cartes</div><div class="ppx-cs">${tp}</div>`:''}<div class="row" style="gap:8px;margin-top:16px">${p.own?'<button class="btn go f" data-a="pubshare">📣 Partager</button>':''}<button class="btn gh f" data-a="close">Fermer</button></div></div>`)}
+const PLR={l:null,club:'',busy:0,err:0};
+async function plrLoad(){PLR.busy=1;PLR.err=0;plrDraw();try{PLR.l=await supApi('prof_list',{p_club:PLR.club||null,p_limit:50})}catch(e){PLR.err=1}PLR.busy=0;if(T=='plr')plrDraw()}
+function plrDraw(){const e=$('#plb');if(!e)return;const msg=t=>'<div class="box"><p class="sm" style="margin:0">'+t+'</p></div>';
+if(!supOn()){e.innerHTML=msg('Le classement n’est pas disponible pour le moment.');return}
+if(PLR.busy&&!PLR.l){e.innerHTML='<div class="plx-sk"></div><div class="plx-sk"></div><div class="plx-sk"></div>';return}
+if(PLR.err){e.innerHTML=msg('Impossible de charger le classement. Réessaie dans un moment.');return}
+const L=PLR.l||[];e.innerHTML=(L.length?L.map((p,i)=>`<div class="plx-r${p.pid&&p.pid==S.pid?' me':''}" data-a="plrv" data-v="${i}"><span class="plx-k">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${ppAv(p.pseudo)}<div class="f"><b>${supEsc(p.pseudo)}</b><small>Niv. ${p.level|0} · ${supEsc(CLUBNAMES[p.club]||p.club||'')}</small></div><div class="plx-s"><b>${p.uniques|0}</b><small>cartes</small></div></div>`).join(''):msg('Personne dans le classement pour le moment. Sois le premier : active ton profil public dans l’onglet Profil !'))+(S.pub?'':'<button class="btn go" style="width:100%;margin-top:10px" data-a="tab" data-v="pro">🌍 Rejoindre le classement</button>')}
+V.plr=()=>`<h2>👥 Joueurs</h2><div class="sg" style="margin-bottom:12px"><button class="${PLR.club?'':'on'}" data-a="plrf" data-v="">🌍 Tous les clubs</button><button class="${PLR.club?'on':''}" data-a="plrf" data-v="${nClub()}">🏟️ Mon club</button></div><div id="plb"></div>`;
 /* ===== ACTUALITÉS (publiées depuis admin.html) ===== */
 const NEWS={l:[]};try{NEWS.l=JSON.parse(localStorage.getItem('adv_news')||'[]')}catch(e){}
 const nClub=()=>window.CLUBDATA&&CLUBDATA.key?CLUBDATA.key:'asse',nList=()=>NEWS.l.filter(n=>!n.club||n.club==nClub()),nTs=n=>Date.parse(n.created_at)||0;
@@ -1496,7 +1557,7 @@ function render(keep){document.documentElement.dataset.theme=S.theme;document.bo
 $('#hd').innerHTML=`<img src="${LOGO}" class="lg" alt=""><b>L’ATELIER DES VERTS</b><span>🪙 ${S.coins}</span><span>📦 ${tot()}</span><span class="dots" data-a="menu" aria-label="Menu">⋮</span>`;
 $('#bb').innerHTML=[['pro','👤','Profil','tab'],['col','🗂️','Collection','tab'],['home','🏠','Accueil','tab'],['mkt','🏪','Marché','tab'],['set','⚙️','Réglages','set']].map(t=>`<button class="${t[3]=='tab'&&T==t[0]?'on':''}${t[0]=='home'?' hm':''}" data-a="${t[3]}"${t[3]=='tab'?` data-v="${t[0]}"`:''}><span>${t[1]}</span>${t[2]}</button>`).join('');
 $('#nav').innerHTML=TABS.filter(t=>!['home','pro','col','mkt'].includes(t[0])).map(t=>`<button class="${T==t[0]?'on':''}" data-a="tab" data-v="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
-$('#app').innerHTML=V[T]();try{if(T=='sup'&&supOn())supEnter();else clearInterval(SUPT.iv);if(T=='news'){newsSeen();newsFetch()}supBadge()}catch(_){}if(T=='col')grid();if(T=='all')allGrid();const f=$('#pf');if(f)f.onchange=avatar;if(!keep)scrollTo(0,0)}
+$('#app').innerHTML=V[T]();try{if(T=='sup'&&supOn())supEnter();else clearInterval(SUPT.iv);if(T=='news'){newsSeen();newsFetch()}if(T=='plr')plrLoad();supBadge()}catch(_){}if(T=='col')grid();if(T=='all')allGrid();const f=$('#pf');if(f)f.onchange=avatar;if(!keep)scrollTo(0,0)}
 /* ===== onglet « Toutes les cartes » ===== */
 const AC_N=40;let AQ={q:'',r:'',p:'',s:'id',pg:0};
 V.all=()=>{const o=(a,f)=>a.map(x=>`<option value="${x[0]}" ${String(AQ[f])===String(x[0])?'selected':''}>${x[1]}</option>`).join('');
@@ -1515,7 +1576,7 @@ const ov=$('#ov');let BO=null;
 const openOv=h=>{ov.style.justifyContent='';ov.innerHTML=h;ov.hidden=false;document.body.classList.add('ovo')},closeOv=()=>{ov.hidden=true;ov.innerHTML='';BO=null;document.body.classList.remove('ovo');render(1)};
 const SL=(navigator.deviceMemory&&navigator.deviceMemory<=4)?12:18,sls=()=>Array.from({length:SL},(_,i)=>`<i class="sl ${i<3||i>SL-4?'o':i%2?'m':''}" style="transform:translateZ(${((i-(SL-1)/2)*21/(SL-1)).toFixed(2)}px)"></i>`).join('');
 function flip(el){let a=0,ta=0,rx=0,trx=0,v=0,d=0,x0=0,y0=0,lx=0,m=0;
-const set=()=>{el.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${a.toFixed(2)}deg)`;el.style.setProperty('--sx',(50+Math.sin(a*Math.PI/180)*70+rx*1.2).toFixed(1)+'%');el.style.setProperty('--sy',(40-rx*2.2).toFixed(1)+'%')};
+const set=()=>{el.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${a.toFixed(2)}deg)`;el.style.setProperty('--sx',(50+Math.sin((((a+90)%180+180)%180-90)*Math.PI/180)*70+rx*1.2).toFixed(1)+'%');el.style.setProperty('--sy',(40-rx*2.2).toFixed(1)+'%')};
 let on=0;const kick=()=>{if(!on){on=1;requestAnimationFrame(loop)}};function loop(){on=0;if(!el.isConnected)return;if(!d){if(Math.abs(v)>.5){a+=v;v*=.93}else{v=0;a+=(ta-a)*.13}rx+=(trx-rx)*.15}set();if(d||Math.abs(v)>.5||Math.abs(ta-a)>.05||Math.abs(trx-rx)>.05)kick()}kick();
 el.onpointerdown=e=>{kick();d=1;x0=lx=e.clientX;y0=e.clientY;m=0;v=0;try{el.setPointerCapture(e.pointerId)}catch(_){}};
 el.onpointermove=e=>{if(!d)return;const dx=e.clientX-lx;lx=e.clientX;a+=dx*.9;v=dx*.9;rx=trx=Math.max(-25,Math.min(25,-(e.clientY-y0)*.18));m=Math.max(m,Math.abs(e.clientX-x0)+Math.abs(e.clientY-y0))};
@@ -1605,6 +1666,14 @@ A.supc=v=>{supRead();SUP.c=v;render(1)};
 A.supmail=()=>{supRead();if(SUP.m.trim().length<5)return toast('Décris ton problème en quelques mots');location.href='mailto:'+SUPM+'?subject='+encodeURIComponent('[Support] '+SUP.c+' · L’Atelier des Verts')+'&body='+encodeURIComponent(supTxt())};
 A.supsend=async()=>{supRead();const b=SUP.m.trim();if(b.length<2)return toast('Écris ton message');if(SUPT.busy)return;SUPT.busy=1;
 try{await supApi('sup_send',{p_token:supTid(),p_cat:SUP.c,p_club:(window.CLUBDATA?CLUBDATA.n:'AS Saint-Étienne'),p_info:supInfo(),p_body:b});SUPT.m.push({s:'user',b:b,t:new Date().toISOString()});SUP.m='';try{localStorage.setItem('adv_sup1','1')}catch(e){}const e=$('#sm');if(e)e.value='';const c=$('#scat');if(c)c.hidden=true;supDraw(1);toast('Message envoyé ✔')}catch(e){toast(/rate/.test(String(e.message))?'Trop de messages, réessaie un peu plus tard':'Envoi impossible, vérifie ta connexion')}SUPT.busy=0};
+A.sharegame=async()=>{const d={title:'L’Atelier des Verts',text:'Viens collectionner les légendes du foot avec moi ! ⚽',url:location.href.split('#')[0]};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text+' '+d.url);toast('Lien copié 📋')}}catch(e){}};
+A.pubtog=async()=>{if(!supOn())return toast('Indisponible pour le moment');
+if(S.pub){try{await supApi('prof_del',{p_token:supTid()})}catch(e){return toast('Impossible pour le moment')}S.pub=0;S.pubh='';S.pid='';save();toast('Profil public désactivé');render(1);return}
+try{const pid=await supApi('prof_save',pubData());S.pub=1;S.pubh='';if(typeof pid=='string')S.pid=pid;save();toast('🌍 Profil public activé');render(1)}catch(e){toast(/rate/.test(String(e.message))?'Réessaie dans quelques secondes':'Service indisponible pour le moment')}};
+A.pubme=()=>ppView(ownView());
+A.pubshare=async()=>{const d={title:'L’Atelier des Verts',text:'Mon profil : niveau '+lvl()+', '+uq()+' cartes uniques ⚽ Viens me défier !',url:location.href.split('#')[0]};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text+' '+d.url);toast('Texte copié 📋')}}catch(e){}};
+A.plrf=v=>{PLR.club=v||'';PLR.l=null;render(1)};
+A.plrv=i=>{const p=(PLR.l||[])[+i];if(p)ppView(p)};
 A.supcopy=()=>{supRead();if(SUP.m.trim().length<5)return toast('Décris ton problème en quelques mots');const t=supTxt(),ok=()=>toast('Message copié ✔'),fb=()=>{const e=$('#sm');e.value=t;e.select();try{document.execCommand('copy');ok()}catch(_){toast('Copie le texte affiché')}};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(_){fb()}};
 
 function closeOvKeep(){ov.hidden=true;BO=null;document.body.classList.remove('ovo')}
@@ -1668,7 +1737,7 @@ const isF=id=>!!(S.fv&&S.fv[id]);
 function pity(b,ids){S.pt=S.pt||0;if(!ids.some(i=>CARDS[i].r>=2)&&S.pt>=4)ids[ids.length-1]=draw({...b,m:Math.max(b.m||0,2)},true,ids.slice(0,-1));S.pt=ids.some(i=>CARDS[i].r>=2)?0:S.pt+1}
 A.gift=()=>{if(S.gift==today())return;const n=(S.gift==yd()&&S.st?S.st.n:0)+1,c=20*Math.min(n,7);S.st={n};S.gift=today();S.bx.classic++;gain(c);let m='🎁 +1 booster · +'+c+' 🪙 · série '+n+' 🔥';if(n%7==0){S.bx.geoffroy++;m='🎁 Série de '+n+' jours ! +1 Booster Prestige offert'}save();render(1);toast(m)};
 const stkH=()=>`<div style="height:12px"></div><div class="box stk"><b>🔥 ${stk()}</b><div class="f"><b>Série de connexion</b><p class="sm" style="margin:2px 0 0">Récupère ton cadeau chaque jour : bonus croissant, et un booster Prestige tous les 7 jours.</p></div></div>`;
-{const o=V.home;V.home=()=>`<div id="nbn">${newsBan()}</div>`+o().replace('<h2>Progression de la collection</h2>','<div style="height:12px"></div>'+fpBox()+stkH()+'<h2>Progression de la collection</h2>')}
+{const o=V.home;V.home=()=>`<div id="nbn">${newsBan()}</div>`+o().replace('<h2>Progression de la collection</h2>','<div style="height:12px"></div>'+fpBox()+stkH()+cjH()+'<h2>Progression de la collection</h2>')}
 A.fav=v=>{S.fv=S.fv||{};if(S.fv[v])delete S.fv[v];else if(S.cards[v])S.fv[v]=1;save();insp(+v);render(1)};
 A.share=async v=>{const c=CARDS[v],tx='J’ai la carte « '+c.n+' » ('+RAR[c.r][0]+') dans L’Atelier des Verts ! ⚽💚',u=location.href.split('#')[0];try{if(navigator.share)await navigator.share({title:'L’Atelier des Verts',text:tx,url:u});else{await navigator.clipboard.writeText(tx+' '+u);toast('Texte copié 📋')}}catch(e){}};
 {const o=V.box;V.box=()=>fpBox()+`<div style="height:12px"></div><div class="box"><b>🍀 Chance garantie</b><p class="sm" style="margin:2px 0 0">Après 4 boosters sans carte Rare ou mieux, le suivant en contient une. Série actuelle : ${Math.min(S.pt||0,4)}/4</p></div><div style="height:12px"></div>`+o()}
@@ -1676,16 +1745,27 @@ A.openall=k=>{const n=Math.min(S.bx[k]||0,10);if(n<2)return;const b=BX[k],all=[]
 save();const tot2={};all.forEach(x=>tot2[x[0]]=(tot2[x[0]]||0)+1);const un=[...new Map(all.slice().reverse().map(x=>[x[0],x])).values()];un.sort((a,c)=>CARDS[c[0]].r-CARDS[a[0]].r||c[1]-a[1]);all.sort((a,c)=>CARDS[c[0]].r-CARDS[a[0]].r||c[1]-a[1]);const nn=all.filter(x=>x[1]).length,mx=CARDS[all[0][0]].r;
 BO=null;openOv(`<h3 style="color:#fff;margin:0 0 6px">${n} boosters ouverts</h3><p class="hint" style="margin:0 0 10px">${all.length} cartes · ${nn} nouvelle${nn>1?'s':''} · meilleure : ${RAR[mx][0]}</p><div class="g3" style="width:100%;max-width:420px">${un.map(x=>`<div class="cw">${x[1]||tot2[x[0]]>1?`<span class="bd">${x[1]?'NEW':''}${tot2[x[0]]>1?' ×'+tot2[x[0]]:''}</span>`:''}${cardH(CARDS[x[0]])}</div>`).join('')}</div><div class="row" style="margin:14px 0"><button class="btn go" data-a="close">Terminer</button></div>`);ov.style.justifyContent='flex-start';ov.scrollTop=0;snd(660,.3,'triangle');if(mx>=4)vib([30,40,60])};
 /* trophées */
-const TR=[['t1','📦','Premier booster','Ouvre ton premier booster',()=>S.op>=1],['t2','📦','Ouvreur','Ouvre 50 boosters',()=>S.op>=50],['t3','🏟️','Fan du Chaudron','Ouvre 200 boosters',()=>S.op>=200],['t4','🗂️','Collectionneur','Possède 50 cartes différentes',()=>uq()>=50],['t5','📚','Archiviste','Possède 120 cartes différentes',()=>uq()>=120],['t6','🏆','Panthéon','Possède toutes les cartes',()=>uq()>=CARDS.length],['t7','⭐','Légende vivante','Obtiens une carte Légendaire ou mieux',()=>cnt(c=>c.r>=4)>0],['t8','👑','Icône','Obtiens une carte de rareté 6 ou plus',()=>cnt(c=>c.r>=5)>0],['t9','💎','Sommet','Obtiens la rareté maximale',()=>cnt(c=>c.r>=6)>0],['t10','🔥','Série de feu','7 jours de connexion d’affilée',()=>!!(S.st&&S.st.n>=7)],['t11','🧠','Érudit','10 bonnes réponses au quiz',()=>(S.qs||0)>=10],['t12','⚔️','Duelliste','Gagne 25 duels',()=>(S.dw||0)>=25],['t13','📖','Historien','Complète 25 % d’une décennie',()=>DEC.some((_,i)=>dp(i)>=25)],['t14','💰','Banquier','Gagne 20 000 pièces au total',()=>(S.te||0)>=20000]];
-function chkTr(){S.tr=S.tr||{};let m='';TR.forEach(t=>{if(!S.tr[t[0]]&&t[4]()){S.tr[t[0]]=1;gain(200);m='🏆 Trophée « '+t[2]+' » · +200 🪙'}});if(m){save();toast(m)}}
+const TR=[['t1','📦','Premier booster','Ouvre ton premier booster',()=>S.op>=1],['t2','📦','Ouvreur','Ouvre 50 boosters',()=>S.op>=50],['t3','🏟️','Grand ouvreur','Ouvre 200 boosters',()=>S.op>=200],['t4','🗂️','Collectionneur','Possède 50 cartes différentes',()=>uq()>=50],['t5','📚','Archiviste','Possède 120 cartes différentes',()=>uq()>=120],['t6','🏆','Panthéon','Possède toutes les cartes',()=>uq()>=CARDS.length],['t7','⭐','Légende vivante','Obtiens une carte Légendaire ou mieux',()=>cnt(c=>c.r>=4)>0],['t8','👑','Icône','Obtiens une carte de rareté 6 ou plus',()=>cnt(c=>c.r>=5)>0],['t9','💎','Sommet','Obtiens la rareté maximale',()=>cnt(c=>c.r>=6)>0],['t10','🔥','Série de feu','7 jours de connexion d’affilée',()=>!!(S.st&&S.st.n>=7)],['t11','🧠','Érudit','10 bonnes réponses au quiz',()=>(S.qs||0)>=10],['t12','⚔️','Duelliste','Gagne 25 duels',()=>(S.dw||0)>=25],['t13','📖','Historien','Complète 25 % d’une décennie',()=>DEC.some((_,i)=>dp(i)>=25)],['t14','💰','Banquier','Gagne 20 000 pièces au total',()=>(S.te||0)>=20000],
+['t15','🧑‍💼','Entraîneur','Possède 10 cartes d’entraîneurs',()=>cnt(c=>c.p=='COACH')>=10,()=>CARDS.some(c=>c.p=='COACH'),300],
+['t16','🎓','Staff complet','Possède toutes les cartes d’entraîneurs',()=>{const a=CARDS.filter(c=>c.p=='COACH');return a.length>0&&a.every(c=>S.cards[c.id])},()=>CARDS.some(c=>c.p=='COACH'),1000],
+['t17','🗃️','Bibliothèque','Possède 250 cartes différentes',()=>uq()>=250,null,500],
+['t18','🚀','Légende des boosters','Ouvre 500 boosters',()=>S.op>=500,null,600],
+['t19','🌋','Série légendaire','30 jours de connexion d’affilée',()=>!!(S.st&&S.st.n>=30),null,500],
+['t20','🎓','Grand érudit','50 bonnes réponses au quiz',()=>(S.qs||0)>=50,null,400],
+['t21','🥇','Maître des duels','Gagne 100 duels',()=>(S.dw||0)>=100,null,500],
+['t22','🤑','Millionnaire','Gagne 100 000 pièces au total',()=>(S.te||0)>=100000,null,1000],
+['t23','✨','Brillant','Possède 25 cartes Rare ou mieux',()=>cnt(c=>c.r>=2)>=25,null,300],
+['t24','🔱','Chasseur de légendes','Possède 5 cartes Légendaire ou mieux',()=>cnt(c=>c.r>=4)>=5,null,500]];
+const TRV=()=>TR.filter(t=>!t[5]||t[5]());
+function chkTr(){S.tr=S.tr||{};let n=0,g=0,nm='';TR.forEach(t=>{if((!t[5]||t[5]())&&!S.tr[t[0]]&&t[4]()){S.tr[t[0]]=1;const r=t[6]||200;gain(r);n++;g+=r;nm=t[2]}});if(n){save();try{vib([40,50,40]);snd(880,.12)}catch(e){}toast(n>1?'🏆 '+n+' trophées débloqués · +'+g+' 🪙':'🏆 Trophée « '+nm+' » · +'+g+' 🪙')}}
 {const o=render;render=function(k){chkTr();o(k)}}
-const trB=()=>{const n=TR.filter(t=>S.tr&&S.tr[t[0]]).length;return `<div class="box">${TR.map(t=>{const u=S.tr&&S.tr[t[0]];return `<div class="v23t ${u?'':'v23l'}"><i>${t[1]}</i><div class="f"><b>${t[2]}</b><p class="sm" style="margin:0">${t[3]}${u?'':' · +200 🪙'}</p></div><span>${u?'✅':'🔒'}</span></div>`}).join('')}</div>`};
+const trB=()=>{return `<div class="box">${TRV().map(t=>{const u=S.tr&&S.tr[t[0]];return `<div class="v23t ${u?'':'v23l'}"><i>${t[1]}</i><div class="f"><b>${t[2]}</b><p class="sm" style="margin:0">${t[3]}${u?'':' · +'+(t[6]||200)+' 🪙'}</p></div><span>${u?'✅':'🔒'}</span></div>`}).join('')}</div>`};
 const stH=()=>{const best=CARDS.filter(c=>S.cards[c.id]).reduce((m,c)=>Math.max(m,c.r),-1);return `<h2>📊 Statistiques</h2><div class="box"><div class="row"><span class="f">Série de connexion</span><b>${stk()} 🔥</b></div><div class="row"><span class="f">Meilleure rareté obtenue</span><b>${best<0?'—':RAR[best][0]}</b></div><div class="row"><span class="f">Pièces gagnées au total</span><b>${S.te||0} 🪙</b></div><div class="row"><span class="f">Duels gagnés</span><b>${S.dw||0}</b></div><div class="row"><span class="f">Bonnes réponses au quiz</span><b>${S.qs||0}</b></div><div class="row"><span class="f">Cartes favorites</span><b>${Object.keys(S.fv||{}).length}</b></div><div class="row"><span class="f">Cartes en pochette</span><b>${Object.keys(S.sl||{}).length}</b></div></div>`};
-{const pfH=()=>{const best=CARDS.filter(c=>S.cards[c.id]).reduce((m,c)=>Math.max(m,c.r),-1),tl=Object.values(S.cards).reduce((a,b)=>a+b,0),T=(v,l,w)=>`<div class="pfx-t${w?' w':''}"><b>${v}</b><span>${l}</span></div>`,pg=prog(),n=TR.filter(t=>S.tr&&S.tr[t[0]]).length;
+{const pfH=()=>{const best=CARDS.filter(c=>S.cards[c.id]).reduce((m,c)=>Math.max(m,c.r),-1),tl=Object.values(S.cards).reduce((a,b)=>a+b,0),T=(v,l,w)=>`<div class="pfx-t${w?' w':''}"><b>${v}</b><span>${l}</span></div>`,pg=prog(),n=TRV().filter(t=>S.tr&&S.tr[t[0]]).length;
 return `<div class="pfx"><div class="pfx-hero"><label class="av" style="background-image:url(${S.av||''})"><input type="file" id="pf" accept="image/*" hidden>${S.av?'':'📷'}</label><p class="pfx-hint">Touche la photo pour choisir une image</p><div class="pfx-name"><input id="nm" value="${S.name.replace(/"/g,'&quot;')}" maxlength="20"><button class="btn" data-a="name">OK</button></div><div class="pfx-pills"><span class="pfx-pill go">Niveau ${lvl()}</span><span class="pfx-pill">${CLUBNAMES[S.club||'asse']||''}</span><span class="pfx-pill">🔥 ${stk()} j</span></div><div class="pfx-bar"><i style="width:${Math.max(2,Math.min(100,pg))}%"></i></div><div class="pfx-bl">Collection complétée à ${pg} %</div></div>
-<div class="pfx-h">Ma collection</div><div class="pfx-grid">${T(uq()+' / '+tl,'Cartes uniques / total')}${T(cnt(c=>c.r>=2),'Cartes rares ou mieux')}${T(S.op,'Boosters ouverts')}${T(power(),'Puissance (11 meilleures)')}${T(best<0?'—':RAR[best][0],'Meilleure rareté obtenue',1)}</div>
+${pubCardH()}<div class="pfx-h">Ma collection</div><div class="pfx-grid">${T(uq()+' / '+tl,'Cartes uniques / total')}${T(cnt(c=>c.r>=2),'Cartes rares ou mieux')}${T(S.op,'Boosters ouverts')}${T(power(),'Puissance (11 meilleures)')}${T(best<0?'—':RAR[best][0],'Meilleure rareté obtenue',1)}</div>
 <div class="pfx-h">Mon activité</div><div class="pfx-grid">${T((S.te||0)+' 🪙','Pièces gagnées')}${T(Object.keys(S.cl).length,'Récompenses obtenues')}${T(S.dw||0,'Duels gagnés')}${T(S.qs||0,'Bonnes réponses au quiz')}${T(Object.keys(S.fv||{}).length,'Cartes favorites')}${T(Object.keys(S.sl||{}).length,'Cartes en pochette')}</div>
-<div class="pfx-h">Trophées ${n}/${TR.length}</div>${trB()}</div>`};V.pro=pfH}
+<div class="pfx-h">Trophées ${n}/${TRV().length}</div>${trB()}</div>`};V.pro=pfH}
 /* quiz */
 const QZ=[['Combien de fois l’ASSE a-t-elle été championne de France ?','10',['6','8','12'],'Dix titres, de 1957 à 1981.'],
 ['En quelle année le club a-t-il été fondé ?','1919',['1899','1927','1946'],'L’Association Sportive de Saint-Étienne naît en 1919.'],
@@ -1735,9 +1815,9 @@ A.qza=v=>{const z=qzS();if(z.i>=3)return;const qi=qzSet()[z.i],q=QZ[qi],ok=qzOpt
 function tuto(){if(S.tuto||S.op||uq())return;const W=(n,e,t,d)=>`<div class="wl2-i" style="--d:${n}"><i>${e}</i><div><b>${t}</b><small>${d}</small></div></div>`;openOv(`<div class="wl2"><div class="wl2-orb"><span>⚽</span><i></i><i></i></div><h3 class="wl2-t">Bienvenue !</h3><p class="wl2-s">Collectionne les légendes du foot</p><div class="wl2-l">${W(0,'📦','Ouvre des boosters','Un booster gratuit toutes les 10 minutes')}${W(1,'🗂️','Complète ta collection','Joueurs, entraîneurs et moments d’histoire')}${W(2,'🎯','Relève des défis','Quiz et cadeau du jour à gagner')}${W(3,'🏪','Échange au marché','Vends tes doublons, achète des boosters')}</div><p class="wl2-c">☁️ Connecte Google dans les Réglages pour sauvegarder ta progression.</p><button class="btn go wl2-b" data-a="tutoend">C’est parti !</button></div>`)}
 A.tutoend=()=>{S.tuto=1;S.nv=APPV;save();closeOv()};
 /* ===== v3.6 : « Quoi de neuf ? » (une seule fois par version, pas pour les nouveaux joueurs) ===== */
-const APPV='3.6';
+const APPV='3.9';
 function novo(){const L=(e,t,d)=>`<div class="wl2-i" style="--d:0"><i>${e}</i><div><b>${t}</b><small>${d}</small></div></div>`;
-openOv(`<div class="wl2"><h3 class="wl2-t" style="font-size:40px">Quoi de neuf ?</h3><p class="wl2-s">Les nouveautés de la version ${APPV}</p><div class="wl2-l">${L('✨','Cartes brillantes','Un foil holographique qui suit l’inclinaison de ton téléphone')}${window.CLUBDATA?'':L('🧑‍💼','Tous les entraîneurs','42 nouvelles cartes d’entraîneurs de l’ASSE')}${L('📰','Actualités','Les nouvelles du jeu, dans le menu ⋮')}${L('🛟','Support','Écris-nous : on te répond directement dans l’appli')}${L('📦','Boosters refaits','Nouveau design et ouverture au doigt')}</div><button class="btn go wl2-b" data-a="novoend">Super !</button></div>`)}
+openOv(`<div class="wl2"><h3 class="wl2-t" style="font-size:40px">Quoi de neuf ?</h3><p class="wl2-s">Les nouveautés de la version ${APPV}</p><div class="wl2-l">${L('🌍','Profil public','Montre ta collection : active-le dans l’onglet Profil')}${L('🏅','Classement des joueurs','Compare-toi aux autres, dans le menu ⋮')}${L('🧭','Nouvelle barre du bas','Un dock plus moderne avec capsule dorée')}${L('⭐','Carte du jour','Une carte à découvrir chaque jour')}</div><button class="btn go wl2-b" data-a="novoend">Super !</button></div>`)}
 A.novoend=()=>{S.nv=APPV;save();closeOv()};
 {let tries=0;const chk=()=>{if(tries++>6)return;if(!(S.tuto||S.op||uq()))return;if(S.nv===APPV)return;const o=$('#ov');if(o&&!o.hidden)return setTimeout(chk,3000);novo()};setTimeout(chk,2500)}
 
@@ -1770,7 +1850,7 @@ const dn=()=>{pressed=1},up=()=>{pressed=0;last=performance.now()};
 ['pointerdown','touchstart'].forEach(k=>el.addEventListener(k,dn,{passive:true}));['pointerup','pointercancel','touchend','touchcancel'].forEach(k=>addEventListener(k,up,{passive:true}));
 const onO=e=>{if(!el.isConnected){removeEventListener('deviceorientation',onO);return}if(pressed||e.gamma==null||off())return;const n=performance.now();if(n-lg<30)return;lg=n;gy=n;const g=Math.max(-35,Math.min(35,e.gamma)),b=Math.max(-35,Math.min(35,(e.beta||0)-40));set(50+g*1.6,42+b*1.4)};
 if(typeof DeviceOrientationEvent!='undefined'&&typeof DeviceOrientationEvent.requestPermission=='function'){el.addEventListener('pointerdown',()=>{DeviceOrientationEvent.requestPermission().then(r=>{if(r=='granted')addEventListener('deviceorientation',onO)}).catch(()=>{})},{once:true})}else addEventListener('deviceorientation',onO);
-const loop=t=>{if(!el.isConnected)return;if(!pressed&&t-last>1800&&t-gy>1200&&!off())set(50+Math.sin(t/1100)*38,42+Math.cos(t/1500)*22);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+const loop=t=>{if(!el.isConnected)return;if(!pressed&&t-last>1800&&t-gy>1200&&!off())set(50+Math.sin(t/1900)*24,42+Math.cos(t/2500)*8);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 /* ===== accueil : carrousel de boosters ===== */
 const KS=Object.keys(BX);let PI=0,pkr=0;
 const pkS=(k,i)=>{const b=BX[k],n=S.bx[k]||0;return `<div class="pks${i==PI?' on':''}" style="--pc:${b.g[0]}" data-a="pkgo" data-v="${i}"><div class="pkw">${pkI(k)}</div><b class="pkn">${b.n}</b><p class="sm">${b.k} cartes · dernière carte ${RAR[b.m][0]} minimum</p><div class="row pkb"><button class="btn" data-a="open" data-v="${k}" ${n?'':'disabled'}>Ouvrir${n?' ('+n+')':''}</button><button class="btn go" data-a="buy" data-v="${k}" ${S.coins<b.c?'disabled':''}>🪙 ${b.c}</button></div></div>`};

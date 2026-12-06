@@ -30,6 +30,7 @@ input:focus,textarea:focus{border-color:var(--go)}
 .info{margin:0 14px 8px;font-size:12px;color:var(--mu);word-break:break-word}
 .comp{display:flex;gap:8px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.1);background:var(--bg2)}
 .comp textarea{resize:none}
+.qr{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 0;background:var(--bg2)}.qr button{flex:none;font-size:12px;padding:6px 11px;border-radius:99px;white-space:nowrap;font-weight:600}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
 
@@ -63,6 +64,7 @@ input:focus,textarea:focus{border-color:var(--go)}
   <header><button id="bBack">←</button><b id="cTitle">Conversation</b><button id="bClose"></button></header>
   <div class="info" id="cInfo"></div>
   <div id="msgs"></div>
+  <div id="qr" class="qr"></div>
   <div class="comp"><textarea id="rep" rows="2" placeholder="Ta réponse…" maxlength="1500"></textarea><button class="go" id="bSend">➤</button></div>
 </div>
 
@@ -83,7 +85,7 @@ async function login(){$('#lerr').textContent='';try{const r=await fetch(C.url+'
 async function refresh(){const r=await fetch(C.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:tok.refresh_token})});if(!r.ok){logout();throw new Error('auth')}save(await r.json())}
 async function api(path,opt,retry){opt=opt||{};if(!tok)throw new Error('auth');const r=await fetch(C.url+'/rest/v1/'+path,{...opt,headers:{apikey:C.key,Authorization:'Bearer '+tok.access_token,'Content-Type':'application/json',...(opt.headers||{})}});if(r.status==401&&retry!==0){await refresh();return api(path,opt,0)}if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
 async function loadList(){try{tickets=await api('tickets?select=*&order=last_at.desc&limit=200');drawList()}catch(e){}}
-function drawList(){const un=tickets.filter(t=>!t.closed&&!t.admin_read).length;document.title=(un?'('+un+') ':'')+'Support · L’Atelier des Verts';
+function drawList(){const un=tickets.filter(t=>!t.closed&&!t.admin_read).length;if(lastUn!==null&&un>lastUn)beep();lastUn=un;document.title=(un?'('+un+') ':'')+'Support · L’Atelier des Verts';
  const L=tickets.filter(t=>filt=='open'?!t.closed:t.closed);
  $('#list').innerHTML=L.length?L.map(t=>`<div class="it" data-id="${t.id}"><span class="dot ${t.admin_read?'off':''}"></span><div class="f"><b><span class="chip">${esc(t.cat||'—')}</span>${esc(t.club||'')}</b><p>${t.last_sender=='admin'?'Toi : ':''}${esc(t.preview||'')}</p></div><span class="mut">${fmt(t.last_at)}</span></div>`).join(''):'<p class="pad mut">Aucun message ici.</p>';
  document.querySelectorAll('.it').forEach(e=>e.onclick=()=>openT(e.dataset.id))}
@@ -93,6 +95,13 @@ async function loadMsgs(sc){if(!cur)return;try{const m=await api('messages?selec
 async function send(){const b=$('#rep').value.trim();if(!b||!cur||busy)return;busy=1;try{await api('messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({ticket_id:cur.id,sender:'admin',body:b})});await api('tickets?id=eq.'+cur.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({admin_read:true,last_sender:'admin',preview:b.slice(0,80),last_at:new Date().toISOString(),closed:false})});$('#rep').value='';cur.closed=false;$('#bClose').textContent='✔ Résolu';await loadMsgs(1);loadList()}catch(e){alert('Envoi impossible : '+e.message)}busy=0}
 async function toggleClose(){if(!cur)return;const v=!cur.closed;try{await api('tickets?id=eq.'+cur.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({closed:v})});cur.closed=v;cur=null;await loadList();show('vList')}catch(e){alert(e.message)}}
 
+/* ----- Réponses rapides ----- */
+const QR=['Merci pour ton message 🙏 On regarde ça rapidement.','Peux-tu préciser : quel écran, quel téléphone, et ce que tu faisais ?','C’est corrigé dans la prochaine mise à jour 👍','Merci pour ton idée, on la note ! 💚','Essaie de fermer puis rouvrir le jeu, et dis-nous si le problème continue.'];
+$('#qr').innerHTML=QR.map((t,i)=>'<button data-q="'+i+'">'+esc(t.length>26?t.slice(0,24)+'…':t)+'</button>').join('');
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const r=$('#rep');r.value=(r.value?r.value+' ':'')+QR[+b.dataset.q];r.focus()});
+/* ----- Bip quand un nouveau message arrive ----- */
+let AC=null,lastUn=null;document.addEventListener('pointerdown',()=>{if(!AC)try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}},{once:true});
+function beep(){try{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.2,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.35);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.4)}catch(e){}}
 /* ----- Actualités ----- */
 let news=[];
 async function loadNews(){try{news=await api('news?select=*&order=created_at.desc&limit=60');drawNews()}catch(e){$('#nErr').textContent='Table « news » introuvable : lance supabase_news.sql dans Supabase.'}}
