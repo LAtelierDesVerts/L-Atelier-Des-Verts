@@ -42,7 +42,7 @@ input:focus,textarea:focus{border-color:var(--go)}
 </div>
 
 <div id="vList" hidden style="display:flex;flex-direction:column;flex:1;min-height:0">
-  <header><b>🛟 Messages</b><button id="bNews">📰 Actus</button><button id="bRef">⟳</button><button id="bOut">Quitter</button></header>
+  <header><b>🛟 Messages</b><button id="bPly">👥 Joueurs</button><button id="bNews">📰 Actus</button><button id="bRef">⟳</button><button id="bOut">Quitter</button></header>
   <div class="tab"><button id="tOpen" class="on">Ouverts</button><button id="tDone">Résolus</button></div>
   <div id="list"></div>
 </div>
@@ -60,8 +60,17 @@ input:focus,textarea:focus{border-color:var(--go)}
   </div>
 </div>
 
+<div id="vPly" hidden style="display:flex;flex-direction:column;flex:1;min-height:0">
+  <header><button id="pBack">←</button><b>👥 Joueurs</b><button id="pRef">⟳</button></header>
+  <div style="flex:1;overflow-y:auto;padding:14px">
+    <div class="mut" style="margin-bottom:8px">Joueurs avec un profil public. « Masquer » les retire du classement, « Bannir » les bloque aussi du Support et du profil public.</div>
+    <div id="pList"></div>
+    <div class="mut" style="margin:18px 0 8px">Joueurs bannis</div><div id="pBans"></div><p class="err" id="pErr"></p>
+  </div>
+</div>
+
 <div id="vChat" hidden style="display:flex;flex-direction:column;flex:1;min-height:0">
-  <header><button id="bBack">←</button><b id="cTitle">Conversation</b><button id="bClose"></button></header>
+  <header><button id="bBack">←</button><b id="cTitle">Conversation</b><button id="bBan" style="background:rgba(255,59,48,.28)">🚫 Bannir</button><button id="bClose"></button></header>
   <div class="info" id="cInfo"></div>
   <div id="msgs"></div>
   <div id="qr" class="qr"></div>
@@ -78,7 +87,7 @@ const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 const fmt=t=>new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 let tok=null,tickets=[],cur=null,filt='open',busy=0;
 try{tok=JSON.parse(localStorage.getItem('adv_adm')||'null')}catch(e){}
-const show=v=>{['vLogin','vList','vChat','vNews'].forEach(i=>$('#'+i).hidden=i!=v)};
+const show=v=>{['vLogin','vList','vChat','vNews','vPly'].forEach(i=>$('#'+i).hidden=i!=v)};
 function save(r){tok={access_token:r.access_token,refresh_token:r.refresh_token};localStorage.setItem('adv_adm',JSON.stringify(tok))}
 function logout(){tok=null;cur=null;localStorage.removeItem('adv_adm');show('vLogin')}
 async function login(){$('#lerr').textContent='';try{const r=await fetch(C.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('#em').value.trim(),password:$('#pw').value})});if(!r.ok)throw 0;save(await r.json());start()}catch(e){$('#lerr').textContent='Identifiants incorrects ou configuration manquante.'}}
@@ -112,6 +121,18 @@ async function pubNews(){const t=$('#nTit').value.trim();$('#nErr').textContent=
 async function delNews(id){if(!confirm('Supprimer cette actualité ?'))return;try{await api('news?id=eq.'+id,{method:'DELETE',headers:{Prefer:'return=minimal'}});await loadNews()}catch(e){alert(e.message)}}
 async function pinNews(id){const n=news.find(x=>x.id==id);if(!n)return;try{await api('news?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({pinned:!n.pinned})});await loadNews()}catch(e){alert(e.message)}}
 $('#bNews').onclick=()=>{show('vNews');loadNews()};$('#nBack').onclick=()=>show('vList');$('#nPub').onclick=pubNews;
+
+/* ===== JOUEURS & BANNISSEMENT (nécessite supabase_bans.sql) ===== */
+let plys=[];
+const rpc=(fn,b)=>api('rpc/'+fn,{method:'POST',body:JSON.stringify(b||{})});
+async function loadPly(){$('#pErr').textContent='';try{plys=await rpc('adm_players');const bs=await rpc('adm_bans');drawPly(bs)}catch(e){$('#pErr').textContent='Lance d’abord supabase_bans.sql dans Supabase (SQL Editor).'}}
+function drawPly(bs){plys.sort((a,b)=>(+b.level||0)-(+a.level||0));$('#pList').innerHTML=plys.length?plys.map(p=>`<div class="it" style="cursor:default"><div class="f"><b>${esc(p.name)} ${p.banned?'<span class="chip" style="background:rgba(255,59,48,.25);color:#ff8a80">banni</span>':p.hidden?'<span class="chip">masqué</span>':''}</b><p>${esc(p.club)} · niveau ${esc(p.level)} · ${esc(p.uniques)} cartes uniques</p></div>${p.banned?'':`<button data-hide="${esc(p.ref)}" data-h="${p.hidden?0:1}">${p.hidden?'Afficher':'Masquer'}</button><button data-ban="${esc(p.ref)}" style="background:rgba(255,59,48,.28)">🚫</button>`}</div>`).join(''):'<div class="mut">Aucun profil public pour l’instant.</div>';
+$('#pBans').innerHTML=bs.length?bs.map(b=>`<div class="it" style="cursor:default"><div class="f"><b>${esc(b.name)}</b><p>${esc(b.reason||'—')} · ${fmt(b.at)}</p></div><button data-unban="${esc(b.ref)}">Débannir</button></div>`).join(''):'<div class="mut">Personne n’est banni.</div>';
+document.querySelectorAll('[data-hide]').forEach(b=>b.onclick=async()=>{try{await rpc('adm_hide',{p_ref:b.dataset.hide,p_hidden:b.dataset.h=='1'});loadPly()}catch(e){alert(e.message)}});
+document.querySelectorAll('[data-ban]').forEach(b=>b.onclick=()=>banDo('profile',b.dataset.ban));
+document.querySelectorAll('[data-unban]').forEach(b=>b.onclick=async()=>{if(!confirm('Débannir ce joueur ?'))return;try{await rpc('adm_unban',{p_ref:b.dataset.unban});loadPly()}catch(e){alert(e.message)}})}
+async function banDo(kind,ref){if(!confirm('Bannir ce joueur ?\nIl ne pourra plus écrire au Support ni avoir de profil public.'))return;const r=prompt('Raison (facultatif) :','')||'';try{await rpc('adm_ban',{p_kind:kind,p_ref:String(ref),p_reason:r});alert('Joueur banni ✔');if(kind=='ticket'){cur=null;show('vList');loadList()}else loadPly()}catch(e){alert(e.message)}}
+$('#bPly').onclick=()=>{show('vPly');loadPly()};$('#pBack').onclick=()=>show('vList');$('#pRef').onclick=loadPly;$('#bBan').onclick=()=>{if(cur)banDo('ticket',cur.id)};
 function start(){show('vList');loadList()}
 $('#bLogin').onclick=login;$('#pw').onkeydown=e=>{if(e.key=='Enter')login()};
 $('#bOut').onclick=logout;$('#bRef').onclick=loadList;$('#bBack').onclick=()=>{cur=null;show('vList');loadList()};

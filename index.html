@@ -1541,7 +1541,7 @@ const cjH=()=>{if(!CARDS.length)return '';const g=rng(hs(today()+'cj')),c=CARDS[
 const ppHue=n=>Math.abs(hs(String(n)))%360,ppAv=(n,sz)=>`<span class="ppx-av" style="--h:${ppHue(n)};${sz?'--s:'+sz+'px':''}">${supEsc(String(n).trim().charAt(0).toUpperCase()||'?')}</span>`;
 const pubData=()=>{const own=CARDS.filter(c=>S.cards[c.id]),best=own.reduce((m,c)=>Math.max(m,c.r),0),top=own.slice().sort((a,b)=>(b.r-a.r)||(b.nt-a.nt)).slice(0,3).map(c=>[c.n,c.r]),tv=TRV();return{p_token:supTid(),p_pseudo:String(S.name||'Joueur').slice(0,20),p_club:nClub(),p_level:lvl(),p_uniques:uq(),p_total:CARDS.length,p_ncards:Object.values(S.cards).reduce((a,b)=>a+b,0),p_best:best,p_trophies:tv.filter(t=>S.tr&&S.tr[t[0]]).length,p_ntroph:tv.length,p_top:top}};
 const ownView=()=>{const d=pubData();return{own:1,pseudo:d.p_pseudo,club:d.p_club,level:d.p_level,uniques:d.p_uniques,total:d.p_total,best:d.p_best,trophies:d.p_trophies,ntroph:d.p_ntroph,top:d.p_top}};
-let PUBT=0;async function profSync(force){if(!S.pub||!supOn())return;const d=pubData(),h=JSON.stringify(Object.assign({},d,{p_token:0}));if(!force&&(h===S.pubh||Date.now()-PUBT<20000))return;PUBT=Date.now();try{const pid=await supApi('prof_save',d);S.pubh=h;if(typeof pid=='string')S.pid=pid;save()}catch(e){}}
+let PUBT=0;async function profSync(force){if(!S.pub||!supOn()||BAN)return;const d=pubData(),h=JSON.stringify(Object.assign({},d,{p_token:0}));if(!force&&(h===S.pubh||Date.now()-PUBT<20000))return;PUBT=Date.now();try{const pid=await supApi('prof_save',d);S.pubh=h;if(typeof pid=='string')S.pid=pid;save()}catch(e){}}
 setInterval(()=>{if(!document.hidden)profSync()},120000);setTimeout(()=>profSync(),7000);
 const pubCardH=()=>`<div class="ppx-box"><div class="ppx-line"><span class="ppx-ic">🌍</span><div class="f"><b>Profil public</b><small>${S.pub?'Visible dans le classement des joueurs':'Montre ta collection aux autres joueurs'}</small></div><button class="ppx-sw${S.pub?' on':''}" data-a="pubtog" aria-label="Activer ou désactiver le profil public"><i></i></button></div>${S.pub?'<div class="row" style="gap:8px;margin-top:12px"><button class="btn gh f" data-a="pubme">👁️ Voir mon profil</button><button class="btn gh f" data-a="tab" data-v="plr">🏅 Classement</button></div>':''}<p class="sm" style="margin:10px 0 0;opacity:.7">Seuls ton pseudo, ton niveau et tes statistiques sont partagés. Jamais ta photo.</p></div>`;
 const rIdx=r=>Math.max(0,Math.min(RAR.length-1,r|0));
@@ -1571,6 +1571,7 @@ addEventListener('offline',()=>toast('📡 Hors ligne : le jeu marche, mais actu
 setTimeout(newsFetch,2500);setInterval(()=>{if(!document.hidden)newsFetch()},300000);
 function mOffers(){const d=today();if(!S.mk||S.mk.date!=d)S.mk={date:d,b:[]};const g=rng(hs(d)),W=[30,28,20,12,7,2.5,.5],o=[];for(let i=0;o.length<8&&i<200;i++){let x=g()*100,r=0;for(;r<6;r++){x-=W[r];if(x<=0)break}const L=BR[r],id=L[Math.floor(g()*L.length)];if(!o.includes(id))o.push(id)}return o}
 /* ===== v4.2 MARCHÉ REFAIT : achat sans estimation visible, vente avec prix et durée au choix ===== */
+var BAN=0;
 const mkSeg=(a,o,cur)=>`<div class="sg">${o.map(q=>`<button class="${q[0]==cur?'on':''}" data-a="${a}" data-v="${q[0]}">${q[1]}</button>`).join('')}</div>`;
 const MK={t:'buy',f:'dup',n:12,id:null,p:0,d:24},MKD=[[1,'1 h'],[4,'4 h'],[12,'12 h'],[24,'24 h'],[48,'48 h']];
 const mRef=c=>sell(c)*2,mPrice=(i,id)=>{const g=rng(hs(today()+'p'+i));return Math.max(5,Math.round(sell(CARDS[id])*(2+g()*2.4)))};
@@ -1718,6 +1719,13 @@ A.plrf=v=>{PLR.club=v||'';PLR.l=null;render(1)};
 /* ===== v4.2 MARCHÉ : actions ===== */
 function pubAsk(){openOv(`<div class="mx-d"><div style="font-size:44px">🌍</div><b style="font-size:20px">Choisis ton pseudo public</b><p class="sm" style="color:#9bb5a2;margin:0">Il sera visible par tous les joueurs dans le classement. Évite ton vrai nom de famille.</p><input id="ppn" class="mx-in" style="font-size:20px" maxlength="20" placeholder="Ton pseudo" autocomplete="off"><button class="btn go" style="width:100%" data-a="pubgo">Activer mon profil public</button><button class="btn gh" style="width:100%" data-a="close">Annuler</button></div>`);setTimeout(()=>{const e=$('#ppn');if(e)e.focus()},150)}
 A.pubgo=()=>{const e=$('#ppn'),v=e?e.value.trim().slice(0,20):'';if(v.length<2)return toast('Pseudo trop court (2 lettres minimum)');if(v.toLowerCase()=='supporter vert')return toast('Choisis un pseudo à toi');S.name=v;save();closeOv();A.pubtog()};
+/* ===== v4.3 BANNISSEMENT (côté jeu) : le serveur refuse aussi les joueurs bannis ===== */
+const banBox=()=>`<div class="box" style="border-color:#ff3b30"><b>⛔ Accès suspendu</b><p class="sm">Ton accès au Support et au profil public a été suspendu par l’administrateur.</p></div>`;
+function banChk(){if(!supOn())return;supApi('ban_check',{p_token:supTid()}).then(r=>{const n=r===true?1:0;if(n!==BAN){BAN=n;if(T=='sup'||T=='pro')render(1)}}).catch(()=>{})}
+{const o=A.supsend;A.supsend=function(){if(BAN)return toast('⛔ Accès au Support suspendu');return o.apply(this,arguments)}}
+{const o=A.pubtog;A.pubtog=function(){if(BAN&&!S.pub)return toast('⛔ Profil public suspendu');return o.apply(this,arguments)}}
+if(V.sup){const o=V.sup;V.sup=()=>(BAN?banBox():'')+o()}
+setTimeout(banChk,2500);setInterval(banChk,300000);
 A.allpg=v=>{AQ.pg+=+v;allGrid();scrollTo(0,0)};
 A.mktab=v=>{MK.t=v;render(1)};A.mkf=v=>{MK.f=v;MK.n=12;render(1)};A.mkmore=()=>{MK.n+=12;render(1)};
 A.mbuy=v=>{const o=mOffers(),id=o[+v],c=CARDS[id],pr=mPrice(+v,id);if(S.mk.b.includes(+v))return;if(S.coins<pr)return toast('Pas assez de pièces');S.coins-=pr;S.cards[id]=(S.cards[id]||0)+1;S.mk.b.push(+v);save();render(1);toast(c.n+' acheté · valeur estimée '+sell(c)+' 🪙')};
