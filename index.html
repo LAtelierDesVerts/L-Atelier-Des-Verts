@@ -521,6 +521,21 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .plx-k{width:28px;text-align:center;font-weight:900;font-size:16px;flex:none}.plx-s{text-align:right}.plx-s b{font-size:18px}
 .plx-sk{height:62px;margin-bottom:8px;border-radius:16px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:plxsk 1.2s linear infinite}@keyframes plxsk{to{background-position:-200% 0}}
 .eco .ppx-hero,.eco .ppx-grid>div,.eco .ppx-c,.eco .plx-sk{animation:none}
+
+/* ===== v4.1 CARTES PLEIN CADRE (photo dominante) ===== */
+.card .in.nx2{padding:0!important;gap:0!important;display:block!important;background:#06150c}
+.card .in.nx2 .ar{position:absolute!important;inset:0;margin:0!important;border:0!important;border-radius:0!important;min-height:0;box-shadow:none!important;flex:none}
+.card .in.nx2 .ar svg{width:100%;height:100%;display:block}
+.nx2-top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;padding:3.5cqw 3.5cqw 0;pointer-events:none}
+.nx2-nt{text-align:center;font-weight:900;font-size:5.2cqw;letter-spacing:.06em;line-height:1;padding:2cqw 3cqw;border-radius:3cqw;background:rgba(6,21,12,.62);color:#fff;border:1px solid var(--c1);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.nx2-rr{font-weight:800;font-size:3.6cqw;letter-spacing:.06em;text-transform:uppercase;padding:1.6cqw 2.6cqw;border-radius:3cqw;background:rgba(6,21,12,.62);color:var(--c1);border:1px solid var(--c1)}
+.nx2-bt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:9cqw 3cqw 4cqw;background:linear-gradient(to top,rgba(4,14,8,.92) 0%,rgba(4,14,8,.7) 50%,rgba(4,14,8,0) 100%);text-align:center;pointer-events:none}
+.nx2-bt .nm{text-shadow:0 2px 6px rgba(0,0,0,.9);line-height:1.1;letter-spacing:.01em}
+.nx2-bt .ps{font-size:3.6cqw;margin-top:1.2cqw}
+.nx2-st{display:flex;justify-content:center;gap:5cqw;margin-top:2.6cqw;font-size:4cqw;font-weight:800;color:#fff}
+.nx2-st i{font-style:normal;font-size:3.2cqw;opacity:.7;margin-right:.8cqw;letter-spacing:.05em}
+.card.xm .in.nx2 .ar{border:0!important;box-shadow:none!important}
+.card.xm .nx2-nt,.card.xm .nx2-rr{color:#ffe9a0;border-color:#ffd76a}
 </style></head><body>
 <div id="intro" aria-hidden="true" role="presentation"><div class="iv-bg"></div><div class="iv-grass"></div><i class="iv-beam" style="--r:-27deg;--d:.1s"></i><i class="iv-beam" style="--r:0deg;--d:.3s;opacity:.4"></i><i class="iv-beam" style="--r:27deg;--d:.5s"></i><div class="iv-stage"><div class="iv-hero"><svg class="iv-circ" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" pathLength="1"/></svg><div class="iv-glow"></div><div class="iv-crest"><div class="iv-rise"><img id="ivLogo" alt=""><span class="iv-glint"></span></div></div></div><div class="iv-txt"><div class="iv-title"><span class="iv-w"><b style="--d:1s">L’Atelier</b></span><span class="iv-w"><b style="--d:1.12s">des</b></span><span class="iv-w"><b style="--d:1.24s">Verts</b></span></div><p class="iv-sub">Ultimate Card Collection</p><div class="iv-bar"><i></i></div></div></div><div class="iv-fx"></div></div>
 <script>(function(){var el=document.getElementById('intro');if(!el)return;try{if(sessionStorage.getItem('adv_intro')){el.parentNode.removeChild(el);return}}catch(e){}window.__IV={el:el};setTimeout(function(){var e=document.getElementById('intro');if(e&&e.parentNode)e.parentNode.removeChild(e)},9000)})()</script>
@@ -1411,8 +1426,13 @@ return s+'</svg>'}
 const TYN={GAR:'Gardien',DÉF:'Défenseur',MIL:'Milieu',ATT:'Attaquant',VILLE:'Ville de Saint-Étienne',NOËL:'Spécial Noël',CLUB:'Histoire : le club',SAISON:'Histoire : saisons',RIVAL:'Histoire : rivaux',TITRE:'Histoire : titres',EUROPE:'Histoire : Europe',ÉPOQUE:'Histoire : époques',DATE:'Histoire : dates clés',COUPE:'Histoire : coupes',COACH:'Entraîneurs'};
 const kind=c=>c.xm?'Noël':c.ev?'Histoire':'Joueur';
 const pad=c=>String(c.id+1).padStart(3,'0')+'/'+CARDS.length;
-function cardH(c,x=''){const r=RAR[c.r],fs=c.n.length>20?4.6:c.n.length>15?5.4:c.n.length>11?6.2:7.2;
-return `<div class="card r${c.r} ${c.sp?'sp':''} ${c.xm?'xm':''} ${x}" style="--c1:${r[1]};--c2:${r[2]}"><div class="in"><div class="hd2"><b>${c.xm?'🎄 NOËL 2026':'⚽ '+(window.CLUBDATA?CLUBDATA.s:'ASSE')}</b><span>${r[0]}</span></div><div class="csb"><span>N° ${pad(c)}</span><span>${kind(c)}</span></div><div class="ar">${art(c)}</div><div class="nm" style="font-size:${fs}cqw">${c.n}</div><div class="ps">${c.p} · ${c.dt||'Années '+DEC[c.dec]}</div><div class="st"><div><i>${c.xm?'MAGIE':'ATTAQUE'}</i><b>${c.a}</b></div><div><i>${c.xm?'BRILLANCE':'DÉFENSE'}</i><b>${c.d}</b></div><div><i>NOTE</i><b>${c.nt}</b></div></div>${c.xm?'<div class="snow"></div>':''}<div class="shine"></div></div></div>`}
+function artFull(c){if(c.xm)return xmArt(c);const own=ownPh(c),bg=own||(c.n&&c.p!='VILLE'?poolPh(c):'');
+if(own||(bg&&c.ev))return `<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><rect width="200" height="300" fill="#08170e"/><image href="${own||bg}" width="200" height="300" preserveAspectRatio="xMidYMin slice"/></svg>`;
+const col=RAR[c.r][1],a=art3(c).replace(/<rect y="128" width="200" height="22"[^>]*\/><text[^>]*>[^<]*<\/text>/,'').replace(/^<svg[^>]*>/,'<svg x="-45" y="0" width="290" height="217.5" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice">');
+const im=bg?`<image href="${bg}" width="200" height="300" preserveAspectRatio="xMidYMid slice" opacity=".4"/>`:'';
+return `<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="nb${c.id}" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="${col}" stop-opacity=".55"/><stop offset="1" stop-color="#03100a"/></radialGradient></defs><rect width="200" height="300" fill="url(#nb${c.id})"/>${im}${a}</svg>`}
+function cardH(c,x=''){const r=RAR[c.r],fs=Math.max(5.6,Math.min(11.5,88/(c.n.length*.6)));
+return `<div class="card r${c.r} ${c.sp?'sp':''} ${c.xm?'xm':''} ${x}" style="--c1:${r[1]};--c2:${r[2]}"><div class="in nx2"><div class="ar">${artFull(c)}</div><div class="nx2-top"><span class="nx2-nt">${window.CLUBDATA?CLUBDATA.s:'ASSE'}</span><span class="nx2-rr">${c.xm?'🎄 NOËL':r[0]}</span></div><div class="nx2-bt"><div class="nm" style="font-size:${fs}cqw">${c.n}</div><div class="ps">${c.p} · ${c.dt||'Années '+DEC[c.dec]}</div><div class="nx2-st"><span><i>${c.xm?'MAG':'ATT'}</i> ${c.a}</span><span><i>${c.xm?'BRI':'DÉF'}</i> ${c.d}</span></div></div>${c.xm?'<div class="snow"></div>':''}<div class="shine"></div></div></div>`}
 {const o=cardH,M2=new Map();cardH=function(c,x=''){const p=ownPh(c)||(c.n?poolPh(c):''),k=c.id+'|'+x,e=M2.get(k);if(e&&e.p===p)return e.h;const h=o(c,x);if(M2.size>400)M2.clear();M2.set(k,{p,h});return h}}
 const cw=(c,x='')=>{const n=S.cards[c.id]||0;return `<div class="cw${isP(c.id)?' slv':''}" data-a="insp" data-v="${c.id}">${isF(c.id)?'<span class="fvm">♥</span>':''}${isP(c.id)?'<span class="slb"></span>':''}${n>1?`<span class="bd">×${n}</span>`:''}${cardH(c,n||!x?'':x)}${S.est!==0?`<div class="es">💰 ${sell(c)} 🪙</div>`:''}</div>`};
 const PKS=(()=>{const P=[],f=(x,y)=>P.push([x,y]);f(8,2.5);for(let x=8;x<192;x+=3){f(x+1.5,0);f(x+3,2.5)}f(192,2.5);f(192,22);
