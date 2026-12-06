@@ -32,7 +32,7 @@ th{color:var(--go);font-size:12.5px;letter-spacing:.8px;text-transform:uppercase
 
 <a class="back" href="index.html">← Retour au jeu</a>
 <h1>Règles de confidentialité</h1>
-<p class="maj">L’Atelier des Verts · Dernière mise à jour : 5 décembre 2026</p>
+<p class="maj">L’Atelier des Verts · Dernière mise à jour : 6 décembre 2026</p>
 
 <div class="lead"><b>En bref :</b> ta progression est enregistrée sur ton téléphone. Nous n’avons pas de compte à créer et nous ne vendons aucune donnée. Les seules données qui nous parviennent sont celles que tu choisis d’envoyer : une sauvegarde dans ton propre Google Drive, ou un message au Support.</div>
 
@@ -41,7 +41,7 @@ th{color:var(--go);font-size:12.5px;letter-spacing:.8px;text-transform:uppercase
 <a href="mailto:Contact.latelierdesverts.off@gmail.com">Contact.latelierdesverts.off@gmail.com</a>.</p>
 
 <h2>2. Ce qui reste sur ton appareil</h2>
-<p>Ta progression (cartes, pièces, boosters, trophées, réglages, pseudo, photo de profil si tu en choisis une) est enregistrée <b>dans le navigateur de ton appareil</b> (stockage local). Elle ne nous est pas envoyée. Si tu effaces les données du navigateur ou si tu utilises « Réinitialiser » dans les Réglages, elle est supprimée, sauf si tu as une sauvegarde.</p>
+<p>Ta progression (cartes, pièces, boosters, trophées, réglages, pseudo, photo de profil si tu en choisis une) est enregistrée <b>dans le navigateur de ton appareil</b> (stockage local). Elle ne nous est pas envoyée (sauf les quelques informations du profil public, si tu l’actives : section 5). Si tu effaces les données du navigateur ou si tu utilises « Réinitialiser » dans les Réglages, elle est supprimée, sauf si tu as une sauvegarde.</p>
 
 <h2>3. Connexion Google et synchronisation (facultatif)</h2>
 <p>Si tu touches « Synchroniser » et que tu te connectes avec Google, le jeu enregistre une copie de ta progression dans un <b>dossier privé de l’application, dans ton propre Google Drive</b> (fichier « atelier-des-verts.json »). Nous n’avons pas accès à ce dossier : seul ton compte Google y accède, via ton navigateur.</p>
@@ -57,36 +57,45 @@ th{color:var(--go);font-size:12.5px;letter-spacing:.8px;text-transform:uppercase
 <li>un <b>identifiant aléatoire</b> créé sur ton appareil, qui relie ta conversation à cet appareil. Il ne contient ni ton nom ni ton e-mail.</li>
 </ul>
 <div class="box"><b>Important :</b> n’écris pas d’informations personnelles sensibles dans le Support (mot de passe, adresse postale, numéro de téléphone, coordonnées bancaires, etc.). Nous n’en avons pas besoin.</div>
-<p>Seul l’administrateur du jeu peut lire les messages. Un joueur ne peut voir que sa propre conversation. Les messages sont conservés le temps nécessaire pour te répondre et améliorer le jeu. Tu peux demander leur suppression à tout moment (voir la section 8). Si tu supprimes les données de ton navigateur, tu perds l’identifiant qui te permet de retrouver ta conversation.</p>
+<p>Seul l’administrateur du jeu peut lire les messages. Un joueur ne peut voir que sa propre conversation. Les messages sont conservés le temps nécessaire pour te répondre et améliorer le jeu. Tu peux demander leur suppression à tout moment (voir la section 9). Si tu supprimes les données de ton navigateur, tu perds l’identifiant qui te permet de retrouver ta conversation.</p>
 <p>Si tu préfères, tu peux aussi nous écrire par e-mail ou sur notre page Facebook. Dans ce cas, c’est la politique de ces services qui s’applique à ton message.</p>
 
-<h2>5. Services extérieurs utilisés par le jeu</h2>
+<h2>5. Le profil public et le classement (facultatif)</h2>
+<p>Le profil public est <b>désactivé par défaut</b>. Si tu l’actives dans l’onglet Profil, les informations suivantes sont envoyées à notre base de données (Supabase, région Europe) et deviennent visibles par les autres joueurs dans le classement :</p>
+<ul>
+<li>ton pseudo, le club choisi et ton niveau ;</li>
+<li>ton nombre de cartes uniques et de cartes au total, ta meilleure rareté et ton nombre de trophées ;</li>
+<li>tes trois meilleures cartes.</li>
+</ul>
+<p>Nous n’envoyons <b>jamais</b> ta photo de profil. Un identifiant aléatoire créé sur ton appareil (le même que pour le Support) sert uniquement à retrouver et mettre à jour ton profil ; il n’est pas affiché. Choisis un pseudo qui ne révèle pas ton identité.</p>
+<p>Tu peux désactiver le profil public à tout moment : il est alors supprimé de notre base de données. L’administrateur peut aussi masquer un profil dont le pseudo serait inapproprié.</p>
+<h2>6. Services extérieurs utilisés par le jeu</h2>
 <p>Quand tu joues, ton navigateur contacte certains services pour afficher des éléments du jeu. Ces services voient forcément ton adresse IP, comme n’importe quel site web :</p>
 <div class="tw"><table>
 <tr><th>Service</th><th>Pourquoi</th></tr>
 <tr><td>Wikipédia / Wikimedia Commons</td><td>Récupérer les photos des joueurs et des lieux affichées sur les cartes. Aucune information sur toi n’est envoyée, seulement le nom recherché.</td></tr>
 <tr><td>Google Fonts</td><td>Charger les polices du jeu.</td></tr>
 <tr><td>Google (connexion et Drive)</td><td>Seulement si tu actives la synchronisation (section 3).</td></tr>
-<tr><td>Supabase</td><td>Seulement si tu utilises le Support (section 4).</td></tr>
+<tr><td>Supabase</td><td>Seulement si tu utilises le Support (section 4) ou si tu actives le profil public (section 5).</td></tr>
 <tr><td>GitHub Pages</td><td>Héberge les fichiers du jeu. GitHub peut enregistrer des journaux techniques de visite.</td></tr>
 </table></div>
 <p>Le jeu contient un lien vers notre page Facebook : quand tu le touches, tu quittes le jeu et les règles de Facebook s’appliquent.</p>
 
-<h2>6. Ce que nous ne faisons pas</h2>
+<h2>7. Ce que nous ne faisons pas</h2>
 <ul>
 <li>Nous ne vendons ni ne louons tes données.</li>
 <li>Nous n’affichons pas de publicités dans le jeu.</li>
 <li>Nous ne te demandons ni ton âge, ni ton adresse, ni ton numéro de téléphone.</li>
 </ul>
 
-<h2>7. Enfants</h2>
+<h2>8. Enfants</h2>
 <p>Le jeu ne collecte pas de données personnelles de façon automatique. Si tu es mineur, demande l’accord d’un parent avant de te connecter à Google ou d’écrire au Support.</p>
 
-<h2>8. Tes droits</h2>
+<h2>9. Tes droits</h2>
 <p>Conformément au RGPD, tu peux demander l’accès à tes données, leur correction, leur suppression, ou t’opposer à leur utilisation. Pour les messages du Support, écris-nous à
 <a href="mailto:Contact.latelierdesverts.off@gmail.com">Contact.latelierdesverts.off@gmail.com</a> en indiquant, si possible, la date et le début de ton message pour que nous retrouvions ta conversation. Si tu estimes que tes droits ne sont pas respectés, tu peux aussi saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
 
-<h2>9. Modifications</h2>
+<h2>10. Modifications</h2>
 <p>Nous pouvons mettre à jour ces règles quand le jeu évolue. La date de dernière mise à jour est indiquée en haut de la page.</p>
 
 <p class="foot">💚 L’Atelier des Verts</p>
