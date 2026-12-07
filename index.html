@@ -203,7 +203,7 @@ html{-webkit-text-size-adjust:100%}
 .stk{display:flex;align-items:center;gap:12px}.stk>b{font-size:24px;white-space:nowrap}
 
 /* ===== accueil : carrousel de boosters façon TCG Pocket + brillance ===== */
-.pkst{position:relative;padding:14px 0 16px;overflow:hidden;border-radius:26px;border:1px solid rgba(224,183,58,.5);background:linear-gradient(180deg,#0a1830,#07150d 75%);box-shadow:0 16px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
+.pkst{position:relative;padding:14px 0 16px;overflow:hidden;border-radius:26px;border:1px solid rgba(224,183,58,.5);background:linear-gradient(180deg,#0d2418,#07150d 75%);box-shadow:0 16px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
 .pkst .aura{position:absolute;left:-20%;right:-20%;top:8%;height:66%;background:radial-gradient(closest-side,var(--a1),transparent 72%);opacity:.55;pointer-events:none}
 .pklg{position:relative;display:block;width:46px;margin:0 auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(224,183,58,.4))}
 .pkt{position:relative;margin:6px 0 0;text-align:center;font-weight:900;font-size:13px;letter-spacing:1.6px;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -614,6 +614,48 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .dfx-m.rd{border-color:var(--go);box-shadow:0 0 0 1px var(--go) inset,0 6px 18px rgba(224,183,58,.18)}.dfx-m.rd .dfx-i{background:rgba(224,183,58,.2)}.dfx-m.rd small{opacity:1;color:var(--go);font-weight:700}
 .dfx-m.cl{opacity:.55}.dfx-m.cl .dfx-b i{background:var(--gr)}
 .eco .dfx-all{animation:none}
+
+/* ===== RÉGLAGES v2 ===== */
+.stx{width:100%;max-width:460px;margin:auto;color:var(--tx)}
+.stx-hd{position:sticky;top:-14px;z-index:5;display:flex;align-items:center;gap:10px;margin:-14px -14px 14px;padding:14px;background:rgba(5,16,10,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(224,183,58,.3)}
+.stx-hd h3{flex:1;margin:0;font-family:"Bebas Neue","Outfit",Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:2px;line-height:1;background:var(--gg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stx-x{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:17px;padding:0}
+.stx-me{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:4px;border-radius:20px;border:1px solid rgba(224,183,58,.4);background:radial-gradient(120% 100% at 0 0,rgba(224,183,58,.18),transparent 60%),var(--bg2)}
+.stx-me .f{flex:1;min-width:0}.stx-me b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stx-me small{display:block;margin-top:2px;font-size:12px;color:var(--mu)}
+.stx-av{width:54px;height:54px;flex:none;border-radius:50%;background:var(--gg) center/cover;display:flex;align-items:center;justify-content:center;font:400 28px "Bebas Neue",Impact,sans-serif;color:#2a1d00;box-shadow:0 0 0 2px rgba(224,183,58,.7)}
+.stx-pb{flex:none;border:1px solid rgba(224,183,58,.55);background:transparent;color:var(--go);font-weight:700;font-size:13px;padding:8px 12px;border-radius:12px}
+.stx-s h4{display:flex;align-items:center;gap:8px;margin:20px 4px 8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.stx-c{border-radius:18px;border:1px solid var(--bd);background:var(--bg2);overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.stx-r{padding:12px 14px;border-bottom:1px solid var(--bd)}.stx-r:last-child{border-bottom:0}
+.stx-rt{display:flex;align-items:center;gap:12px}.stx-rt .f{flex:1;min-width:0}
+.stx-ri{width:36px;height:36px;flex:none;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;background:rgba(224,183,58,.13)}
+.stx-r b{display:block;font-size:14.5px;line-height:1.25}.stx-r small{display:block;margin-top:2px;font-size:12px;color:var(--mu);line-height:1.35}
+.stx-r.col .sg,.stx-r.col .stx-rg{margin-top:10px}
+.stx .sg{width:100%;gap:2px;padding:3px;border-radius:12px;background:rgba(127,127,127,.14);justify-content:stretch;flex-wrap:nowrap}
+.stx .sg button{flex:1;padding:9px 4px;font-size:13px;border:0;border-radius:9px;background:transparent;color:var(--mu);font-weight:700}
+.stx .sg button.on{background:var(--gg);color:#2a1d00;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.stx-rg{display:block;width:100%;height:28px;padding:0;accent-color:var(--go)}
+.stx-p{padding:14px;border-bottom:1px solid var(--bd)}.stx-p:last-child{border-bottom:0}.stx-b{padding:0 14px 14px}
+.stx-p summary{cursor:pointer}
+.stx-l{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--bd);background:transparent;color:var(--tx);text-align:left;text-decoration:none;font:inherit;border-radius:0}
+.stx-l:last-child{border-bottom:0}.stx-l:active{background:rgba(127,127,127,.12)}.stx-l b{flex:1;font-size:14.5px}.stx-l em{font-style:normal;opacity:.5;font-size:22px;line-height:1}
+.stx-dz h4{color:#ff8a80}.stx-dz .stx-c{border-color:rgba(232,72,72,.55)}
+.stx-ft{text-align:center;color:rgba(255,255,255,.55);font-size:12px;line-height:1.6;margin:22px 0 12px}
+
+/* ===== STYLE UNIFIÉ DE TOUS LES ONGLETS ===== */
+.pgh{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.pgh-i{width:46px;height:46px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(224,183,58,.14);border:1px solid rgba(224,183,58,.38);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.pgh .f{flex:1;min-width:0}
+.pgh-t{font-family:"Bebas Neue","Outfit",Impact,sans-serif;font-weight:400;font-size:32px;letter-spacing:2px;line-height:1;background:var(--gg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pgh small{display:block;margin-top:3px;font-size:12.5px;color:var(--mu);line-height:1.3}
+.pgh-r{flex:none;font-size:13px;font-weight:800;padding:5px 11px;border-radius:99px;background:rgba(224,183,58,.16);color:var(--go)}
+h2,.pfx-h{display:flex!important;align-items:center;gap:8px;margin:20px 4px 8px!important;font-family:inherit!important;font-size:12px!important;font-weight:800!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--mu)!important}
+h2::after,.pfx-h:after{display:none!important}
+.sg{gap:2px;padding:3px;border-radius:12px;background:rgba(127,127,127,.14)}
+.sg button{border:0;border-radius:9px;background:transparent;color:var(--mu);font-weight:700}
+.sg button.on{background:var(--gg);color:#2a1d00;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.sgf{width:100%}.sgf button{flex:1;padding:9px 4px}
+.dfx-hero p{margin-top:0}
 </style></head><body>
 <div id="intro" aria-hidden="true" role="presentation"><div class="iv-bg"></div><div class="iv-grass"></div><i class="iv-beam" style="--r:-27deg;--d:.1s"></i><i class="iv-beam" style="--r:0deg;--d:.3s;opacity:.4"></i><i class="iv-beam" style="--r:27deg;--d:.5s"></i><div class="iv-stage"><div class="iv-hero"><svg class="iv-circ" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" pathLength="1"/></svg><div class="iv-glow"></div><div class="iv-crest"><div class="iv-rise"><img id="ivLogo" alt=""><span class="iv-glint"></span></div></div></div><div class="iv-txt"><div class="iv-title"><span class="iv-w"><b style="--d:1s">L’Atelier</b></span><span class="iv-w"><b style="--d:1.12s">des</b></span><span class="iv-w"><b style="--d:1.24s">Verts</b></span></div><p class="iv-sub">Ultimate Card Collection</p><div class="iv-bar"><i></i></div></div></div><div class="iv-fx"></div></div>
 <script>(function(){var el=document.getElementById('intro');if(!el)return;try{if(sessionStorage.getItem('adv_intro')){el.parentNode.removeChild(el);return}}catch(e){}window.__IV={el:el};setTimeout(function(){var e=document.getElementById('intro');if(e&&e.parentNode)e.parentNode.removeChild(e)},9000)})()</script>
@@ -1623,7 +1665,7 @@ if(!supOn()){e.innerHTML=msg('Le classement n’est pas disponible pour le momen
 if(PLR.busy&&!PLR.l){e.innerHTML='<div class="plx-sk"></div><div class="plx-sk"></div><div class="plx-sk"></div>';return}
 if(PLR.err){e.innerHTML=msg('Impossible de charger le classement. Réessaie dans un moment.');return}
 const L=PLR.l||[];e.innerHTML=(L.length?L.map((p,i)=>`<div class="plx-r${p.pid&&p.pid==S.pid?' me':''}" data-a="plrv" data-v="${i}"><span class="plx-k">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${ppAv(p.pseudo)}<div class="f"><b>${supEsc(p.pseudo)}</b><small>Niv. ${p.level|0} · ${supEsc(CLUBNAMES[p.club]||p.club||'')}</small></div><div class="plx-s"><b>${p.uniques|0}</b><small>cartes</small></div></div>`).join(''):msg('Personne dans le classement pour le moment. Sois le premier : active ton profil public dans l’onglet Profil !'))+(S.pub?'':'<button class="btn go" style="width:100%;margin-top:10px" data-a="tab" data-v="pro">🌍 Rejoindre le classement</button>')}
-V.plr=()=>`<h2>👥 Joueurs</h2><div class="sg" style="margin-bottom:12px"><button class="${PLR.club?'':'on'}" data-a="plrf" data-v="">🌍 Tous les clubs</button><button class="${PLR.club?'on':''}" data-a="plrf" data-v="${nClub()}">🏟️ Mon club</button></div><div id="plb"></div>`;
+V.plr=()=>`${pgh('👥','Joueurs','Le classement des supporters')}<div class="sg sgf" style="margin-bottom:12px"><button class="${PLR.club?'':'on'}" data-a="plrf" data-v="">🌍 Tous les clubs</button><button class="${PLR.club?'on':''}" data-a="plrf" data-v="${nClub()}">🏟️ Mon club</button></div><div id="plb"></div>`;
 /* ===== ACTUALITÉS (publiées depuis admin.html) ===== */
 const NEWS={l:[]};try{NEWS.l=JSON.parse(localStorage.getItem('adv_news')||'[]')}catch(e){}
 const nClub=()=>window.CLUBDATA&&CLUBDATA.key?CLUBDATA.key:'asse',nList=()=>NEWS.l.filter(n=>!n.club||n.club==nClub()),nTs=n=>Date.parse(n.created_at)||0;
@@ -1633,7 +1675,7 @@ const nTx=t=>supEsc(t).replace(/(https?:\/\/[^\s<>"'`]+)/g,'<a href="$1" target=
 const nDate=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
 const newsHtml=()=>{const L=nList().sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||nTs(b)-nTs(a));return L.length?L.map(n=>`<div class="box nxc${n.pinned?' nxp':''}"><div class="nxh"><span class="nxe">${supEsc(n.emoji||'📰')}</span><div class="f"><b>${n.pinned?'📌 ':''}${supEsc(n.title)}</b><small>${nDate(n.created_at)}</small></div></div>${n.body?`<p class="nxb">${nTx(n.body)}</p>`:''}</div>`).join(''):'<div class="box"><p class="sm" style="margin:0">Aucune actualité pour le moment. Reviens vite ! 💚</p></div>'};
 const newsBan=()=>{if(!newsUnread())return '';const n=nList().sort((a,b)=>nTs(b)-nTs(a))[0];return n?`<div class="box nxn" data-a="tab" data-v="news"><span class="nxe">${supEsc(n.emoji||'📰')}</span><div class="f"><b>${supEsc(n.title)}</b><small>Nouveau · appuie pour lire</small></div><span style="font-size:22px">›</span></div>`:''};
-V.news=()=>`<h2>📰 Actualités</h2><div id="nws">${newsHtml()}</div>`;
+V.news=()=>`${pgh('📰','Actualités','Les nouvelles du jeu')}<div id="nws">${newsHtml()}</div>`;
 async function newsFetch(){if(!supOn())return;try{const r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/news?select=id,title,body,emoji,pinned,club,created_at&published=eq.true&order=created_at.desc&limit=40',{headers:{apikey:SUPA.key}});if(!r.ok)return;const l=await r.json();if(!Array.isArray(l))return;NEWS.l=l;try{localStorage.setItem('adv_news',JSON.stringify(l))}catch(e){}
 if(T=='news'){newsSeen();const e=$('#nws');if(e)e.innerHTML=newsHtml()}const b=$('#nbn');if(b)b.innerHTML=newsBan();supBadge()}catch(e){}}
 addEventListener('offline',()=>toast('📡 Hors ligne : le jeu marche, mais actus et support attendront'));addEventListener('online',()=>{toast('✅ Connexion rétablie');try{newsFetch();supFetch()}catch(e){}});
@@ -1833,20 +1875,32 @@ A.mkcolall=()=>{mkRes();let t=0,n=0;S.ml=(S.ml||[]).filter(l=>{if(!l.st)return t
 mkRes();setInterval(()=>{const r=mkRes();if(r.ch){mkPing();if(r.sold)toast('🏪 Une de tes cartes a été vendue !');if(T=='mkt'&&ov.hidden)render(1)}},20000);
 A.plrv=i=>{const p=(PLR.l||[])[+i];if(p)ppView(p)};
 A.claimall=()=>{const L=M.filter(m=>dfxOn(m)&&!dfxCl(m)&&dfxDone(m));if(!L.length)return;let c=0;const b={};L.forEach(m=>{S.cl[mk(m)]=1;if(m[5].c){S.coins+=m[5].c;c+=m[5].c}else{S.bx[m[5].b]++;b[m[5].b]=(b[m[5].b]||0)+1}});save();snd(660,.3,'triangle');try{vib([30,40,30])}catch(e){}render(1);const p=[];if(c)p.push('🪙 '+c);Object.keys(b).forEach(k=>p.push('📦 '+b[k]+' '+BX[k].n));toast(L.length+' récompense'+(L.length>1?'s':'')+' : '+p.join(' · '))};
+A.setgo=v=>{closeOv();A.tab(v)};
+A.novo2=()=>{closeOv();setTimeout(novo,60)};
 A.supcopy=()=>{supRead();if(SUP.m.trim().length<5)return toast('Décris ton problème en quelques mots');const t=supTxt(),ok=()=>toast('Message copié ✔'),fb=()=>{const e=$('#sm');e.value=t;e.select();try{document.execCommand('copy');ok()}catch(_){toast('Copie le texte affiché')}};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(_){fb()}};
 
 function closeOvKeep(){ov.hidden=true;BO=null;document.body.classList.remove('ovo')}
-function settings(){const b=(l,a,on,d)=>`<div class="sr"><div class="f"><b>${l}</b>${d?`<p class="sm" style="margin:2px 0 0">${d}</p>`:''}</div><button class="tg ${on?'on':''}" data-a="${a}" aria-label="${l}"><i></i></button></div>`,sec=t=>`<h4 class="sh">${t}</h4>`,seg=(a,o,cur)=>`<div class="sg">${o.map(q=>`<button class="${q[0]==cur?'on':''}" data-a="${a}" data-v="${q[0]}">${q[1]}</button>`).join('')}</div>`;
-openOv(`<div class="set"><div class="row"><h3 class="f" style="margin:0">Paramètres</h3><button class="btn gh" style="padding:6px 12px" data-a="close">✕</button></div>
-${sec('Affichage')}<div class="sr"><b class="f">Thème</b>${seg('theme',[['dark','🌙 Sombre'],['light','☀️ Clair']],S.theme)}</div><div class="sr"><b class="f">Résolution</b>${seg('res',[['h','Haute'],['m','Moyenne'],['b','Basse']],S.res||'h')}</div><p class="sm" style="margin:-4px 0 8px">Qualité du paquet à déchirer (s’applique à la prochaine ouverture). Baisse-la si ça rame.</p><div class="sr"><b class="f">Texture des cartes</b>${seg('tex',[['full','Complète'],['low','Légère'],['off','Aucune']],S.tex||'full')}</div><p class="sm" style="margin:-4px 0 8px">Grain, reflets et effet holo des cartes.</p><div class="sr"><b class="f">Taille du texte</b>${seg('fs',[['13','S'],['15','M'],['17','L']],String(S.fs||15))}</div>${b('Afficher l’estimation des cartes','est',S.est!==0,'Valeur de revente sous chaque carte')}${b('Effets réduits','eco',!!S.eco,'Sans reflets ni particules (téléphones lents)')}${b('Animations réduites','red',!!S.red)}${b('Fluidité automatique (30 FPS)','af',S.af!==0,'Allège les effets si le jeu rame')}${b('Afficher les FPS','fpsv',!!S.fpsv,'Images par seconde, en bas à gauche')}
-${sec('Son et vibrations')}${b('Sons','snd',!!S.snd)}<div class="sr"><b class="f">Volume</b><input type="range" min="0" max="100" value="${S.vol==null?70:S.vol}" data-s="vol" style="width:55%;padding:0"></div>${b('Vibrations','vib',S.vib!==0)}
-${sec('Ouverture des boosters')}${b('Déchirer au doigt','tear',S.tear!==0,'Sinon : simple toucher')}${b('Ouverture rapide','fast',!!S.fast,'Passe le suspense sur la dernière carte')}
-${sec('Photos des joueurs')}${b('Photos Wikipédia automatiques','wp',S.wp!==0,'Récupère les photos sur Wikipédia (Wikimedia Commons, licences libres, © leurs auteurs). '+wpNb()+' photo(s) enregistrée(s).')}<button class="btn gh" style="width:100%;margin-top:6px" data-a="wpre">🔄 Chercher les photos manquantes</button>
-${sec('Jeu')}${b('Confirmer « Tout vendre »','conf',S.conf!==0,'Évite de vendre ses doublons par erreur')}
-${inst()}${gui()}${sec('Sauvegarde')}<p class="sm" style="margin:0 0 8px">✅ Ta progression est enregistrée automatiquement sur cet appareil (double copie).<br>Dernier enregistrement : ${fmt(S.sv)}<br>Dernier fichier de sauvegarde : ${S.bk?fmt(S.bk):'jamais'}</p><div class="row" style="margin:8px 0"><button class="btn go f" data-a="dl">💾 Télécharger ma sauvegarde</button></div><div class="row" style="margin:8px 0"><button class="btn gh f" data-a="imf">📂 Charger un fichier de sauvegarde</button></div><input type="file" id="bf" accept=".json,application/json" hidden><details style="margin-top:8px"><summary class="sm">Copier / coller (avancé)</summary><textarea id="ex" rows="3" placeholder="Sauvegarde (copier / coller)" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn" data-a="exp">Exporter</button><button class="btn go" data-a="imp">Importer</button></div></details>
-${sec('Zone sensible')}<div class="row"><button class="btn rd" data-a="reset">Réinitialiser…</button></div>
-${sec('Informations légales')}<div class="row" style="flex-wrap:wrap"><a class="btn gh f" style="text-decoration:none" href="privacy.html" target="_blank" rel="noopener">🔒 Règles de confidentialité</a><a class="btn gh f" style="text-decoration:none" href="terms.html" target="_blank" rel="noopener">📄 Conditions d’utilisation</a></div>
-${clubBox()}<p class="sm" style="text-align:center;margin:14px 0 4px">L’Atelier des Verts · Ultimate Card Collection<br>${CARDS.length} cartes · Données enregistrées sur cet appareil · v3.5</p><button class="btn gh" data-a="close" style="width:100%;margin-top:8px">Fermer</button></div>`)}
+function settings(){const st=ov.hidden?0:ov.scrollTop;
+const R=(ic,l,d,ctl,col)=>`<div class="stx-r${col?' col':''}"><div class="stx-rt"><span class="stx-ri">${ic}</span><div class="f"><b>${l}</b>${d?`<small>${d}</small>`:''}</div>${col?'':ctl}</div>${col?ctl:''}</div>`,
+TG=(ic,l,a,on,d)=>R(ic,l,d,`<button class="tg ${on?'on':''}" data-a="${a}" aria-label="${l}" aria-pressed="${on?'true':'false'}"><i></i></button>`),
+SG=(ic,l,a,o,cur,d)=>R(ic,l,d,`<div class="sg">${o.map(q=>`<button class="${q[0]==cur?'on':''}" data-a="${a}" data-v="${q[0]}">${q[1]}</button>`).join('')}</div>`,1),
+SC=(ic,t,b,cl)=>`<section class="stx-s${cl?' '+cl:''}"><h4><span>${ic}</span>${t}</h4><div class="stx-c">${b}</div></section>`,
+LK=(ic,l,a,v)=>`<button class="stx-l" data-a="${a}"${v?` data-v="${v}"`:''}><span class="stx-ri">${ic}</span><b>${l}</b><em>›</em></button>`,
+LA=(ic,l,h)=>`<a class="stx-l" href="${h}" target="_blank" rel="noopener"><span class="stx-ri">${ic}</span><b>${l}</b><em>›</em></a>`,
+strip=h=>String(h||'').replace(/<h4 class="sh">.*?<\/h4>/,''),vol=S.vol==null?70:S.vol;
+const me=`<div class="stx-me"><div class="stx-av"${S.av?` style="background-image:url(${S.av})"`:''}>${S.av?'':supEsc(String(S.name||'?').trim().charAt(0).toUpperCase())}</div><div class="f"><b>${supEsc(S.name||'Joueur')}</b><small>Niveau ${lvl()} · ${uq()} cartes · ${prog()} %</small></div><button class="stx-pb" data-a="setgo" data-v="pro">Profil ›</button></div>`;
+const club=CLUBLIST.length<2?'':SC('⚽','Club',`<div class="stx-p"><div class="row" style="flex-wrap:wrap;gap:10px">${CLUBLIST.map(k=>`<button class="btn ${k==(S.club||'asse')?'go':'gh'}" data-a="club" data-v="${k}">${CLUBNAMES[k]}</button>`).join('')}</div></div>`),ins=strip(inst());
+openOv(`<div class="stx"><div class="stx-hd"><h3>Réglages</h3><button class="stx-x" data-a="close" aria-label="Fermer">✕</button></div>${me}
+${SC('🎨','Affichage',SG('🌓','Thème','theme',[['dark','🌙 Sombre'],['light','☀️ Clair']],S.theme)+SG('🔠','Taille du texte','fs',[['13','Petit'],['15','Moyen'],['17','Grand']],String(S.fs||15))+TG('💰','Estimation des cartes','est',S.est!==0,'Valeur de revente sous chaque carte'))}
+${SC('⚡','Performance',SG('📦','Résolution du paquet','res',[['h','Haute'],['m','Moyenne'],['b','Basse']],S.res||'h','Qualité du paquet à déchirer (prochaine ouverture). Baisse-la si ça rame.')+SG('✨','Texture des cartes','tex',[['full','Complète'],['low','Légère'],['off','Aucune']],S.tex||'full','Grain, reflets et brillance des cartes')+TG('🔋','Effets réduits','eco',!!S.eco,'Sans reflets ni particules (téléphones lents)')+TG('🐢','Animations réduites','red',!!S.red)+TG('🚀','Fluidité automatique (30 FPS)','af',S.af!==0,'Allège les effets si le jeu rame')+TG('📊','Afficher les FPS','fpsv',!!S.fpsv,'Images par seconde, en bas à gauche'))}
+${SC('🔊','Son et vibrations',TG('🔔','Sons','snd',!!S.snd)+R('🎚️','Volume',null,`<input type="range" min="0" max="100" value="${vol}" data-s="vol" class="stx-rg" aria-label="Volume">`,1)+TG('📳','Vibrations','vib',S.vib!==0))}
+${SC('📦','Boosters',TG('👆','Déchirer au doigt','tear',S.tear!==0,'Sinon : simple toucher')+TG('⚡','Ouverture rapide','fast',!!S.fast,'Passe le suspense sur la dernière carte')+TG('🛡️','Confirmer « Tout vendre »','conf',S.conf!==0,'Évite de vendre ses doublons par erreur'))}
+${SC('🖼️','Photos des joueurs',TG('📷','Photos Wikipédia automatiques','wp',S.wp!==0,'Photos de Wikimedia Commons (licences libres, © leurs auteurs). '+wpNb()+' enregistrée(s).')+`<div class="stx-b"><button class="btn gh" style="width:100%" data-a="wpre">🔄 Chercher les photos manquantes</button></div>`)}
+${SC('☁️','Compte et sauvegarde',`<div class="stx-p">${strip(gui())}</div><div class="stx-p"><p class="sm" style="margin:0 0 10px">✅ Ta progression est enregistrée automatiquement sur cet appareil (double copie).<br>Dernier enregistrement : ${fmt(S.sv)}<br>Dernier fichier de sauvegarde : ${S.bk?fmt(S.bk):'jamais'}</p><button class="btn go" style="width:100%" data-a="dl">💾 Télécharger ma sauvegarde</button><button class="btn gh" style="width:100%;margin-top:8px" data-a="imf">📂 Charger un fichier de sauvegarde</button><input type="file" id="bf" accept=".json,application/json" hidden><details style="margin-top:10px"><summary class="sm">Copier / coller (avancé)</summary><textarea id="ex" rows="3" placeholder="Sauvegarde (copier / coller)" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0 0"><button class="btn" data-a="exp">Exporter</button><button class="btn go" data-a="imp">Importer</button></div></details></div>`)}
+${ins?SC('📲','Application',`<div class="stx-p">${ins}</div>`):''}${club}
+${SC('💬','Aide et infos',LK('🛟','Support','setgo','sup')+LK('📰','Actualités','setgo','news')+LK('✨','Quoi de neuf ?','novo2')+LA('🔒','Règles de confidentialité','privacy.html')+LA('📄','Conditions d’utilisation','terms.html'))}
+${SC('⚠️','Zone sensible',`<div class="stx-p"><p class="sm" style="margin:0 0 10px">Efface toute ta progression sur cet appareil. Pense à télécharger une sauvegarde avant.</p><button class="btn rd" style="width:100%" data-a="reset">Réinitialiser…</button></div>`,'stx-dz')}
+<div class="stx-ft">L’Atelier des Verts · Ultimate Card Collection<br>${CARDS.length} cartes · Données enregistrées sur cet appareil · v${APPV}</div><button class="btn go" data-a="close" style="width:100%">Fermer</button></div>`);ov.style.justifyContent='flex-start';ov.scrollTop=st}
 
 /* ===== SAUVEGARDE FICHIER ===== */
 A.dl=async function(){S.bk=Date.now();saveNow();const n='atelier-des-verts-'+new Date().toISOString().slice(0,10)+'.json',j=JSON.stringify(S);
@@ -1966,6 +2020,19 @@ const qzSet=()=>{const g=rng(hs(today()+'qz')),a=QZ.map((_,i)=>i);for(let i=a.le
 const qzOpts=qi=>{const q=QZ[qi],g=rng(hs(today()+'o'+qi)),o=[q[1],...q[2]];for(let i=3;i>0;i--){const j=Math.floor(g()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
 const qzS=()=>{if(!S.qz||S.qz.d!=today())S.qz={d:today(),i:0,ok:0};return S.qz};
 const qzBox=()=>{if(QZ.length<3)return '';const z=qzS();return `<div class="box row"><div class="f"><b>🧠 Quiz ${window.CLUBDATA?CLUBDATA.s:'ASSE'} du jour</b><p class="sm">${z.i>=3?'Terminé : '+z.ok+'/3 · reviens demain !':'3 questions sur l’histoire du club · +30 🪙 par bonne réponse, et un booster Prestige si 3/3'}</p></div><button class="btn go" data-a="qzs" ${z.i>=3?'disabled':''}>${z.i?'Continuer':'Jouer'}</button></div>`};
+/* ===== v4.3 : EN-TÊTE UNIFIÉ POUR TOUS LES ONGLETS ===== */
+const pgh=(ic,t,s,r)=>`<div class="pgh"><span class="pgh-i">${ic}</span><div class="f"><div class="pgh-t">${t}</div>${s?`<small>${s}</small>`:''}</div>${r?`<span class="pgh-r">${r}</span>`:''}</div>`;
+const nbx=()=>Object.values(S.bx||{}).reduce((a,b)=>a+(+b||0),0);
+{const w=(k,f)=>{const o=V[k];V[k]=function(){return f(o.apply(this,arguments))}},cut=h=>h.replace(/^<div class="box">[\s\S]*?<\/div>\s*/,'');
+w('col',h=>pgh('🗂️','Collection',uq()+' / '+CARDS.length+' cartes obtenues',prog()+' %')+h);
+w('all',h=>pgh('🃏','Toutes les cartes',CARDS.length+' cartes différentes · tu en possèdes '+uq())+cut(h));
+w('box',h=>pgh('📦','Boosters',nbx()+' à ouvrir')+h);
+w('mkt',h=>pgh('🏪','Marché','Achète les offres du jour ou vends tes cartes au prix que tu veux')+cut(h));
+w('alb',h=>/^<div class="box"><div class="row">/.test(h)?pgh('📖','Mon album','Une place par carte : termine un album pour gagner des pièces',uq()+' / '+CARDS.length)+`<div class="bar" style="margin:0 2px 14px"><i style="width:${prog()}%"></i></div>`+h.replace(/^<div class="box"><div class="row">[\s\S]*?<\/p><\/div>\s*/,''):h.replace(/<h2>(\S+) (.*?) — (.*?)<\/h2>/,(m,e,n,c)=>pgh(e,n,'',c)));
+w('sup',h=>pgh('🛟','Support','On lit tous les messages et on te répond ici, dans l’appli')+h.replace(/<div class="sx-hero">[\s\S]*?<\/small><\/div><\/div>/,''));
+w('ctc',h=>pgh('✉️','Contact','Une idée, un bug, une carte à ajouter ?')+h);
+w('pro',h=>pgh('👤','Profil','Tes statistiques, tes trophées et ton profil public')+h);
+w('home',h=>pgh('🏠','Accueil','Bienvenue '+supEsc(S.name||'')+' ⚽','Niv. '+lvl())+h)}
 /* ===== v4.2 : ONGLET DÉFIS REFAIT (design, « Tout récupérer », compte à rebours, nouveaux défis) ===== */
 M.push(['d5','Quotidienne','Terminer le quiz du jour',1,()=>qzS().i>=3?1:0,{c:50},()=>QZ.length>=3],
 ['d6','Quotidienne','Faire 3 duels',3,()=>S.d.du,{c:40}],
@@ -1981,8 +2048,9 @@ const dfxIc=t=>/pièces/i.test(t)?'🪙':/duel/i.test(t)?'⚔️':/quiz/i.test(t
 const dfxT=()=>{const n=new Date(),e=new Date(n);e.setHours(24,0,0,0);const m=Math.max(0,Math.round((e-n)/60000)),h=Math.floor(m/60);return h?h+' h '+String(m%60).padStart(2,'0'):m+' min'};
 const dfxM=m=>{const v=dfxV(m),p=Math.round(v/m[3]*100),st=dfxCl(m)?'cl':dfxDone(m)?'rd':'ip';return `<div class="dfx-m ${st}"><div class="dfx-i">${dfxIc(m[2])}</div><div class="f"><div class="dfx-t"><b>${m[2]}</b></div><div class="dfx-b"><i style="width:${p}%"></i></div><div class="dfx-f"><small>${st=='cl'?'✔ Récupérée':v+' / '+m[3]}</small><span class="dfx-r">${rwT(m[5])}</span></div></div>${st=='rd'?`<button class="btn go dfx-g" data-a="claim" data-v="${m[0]}">Récupérer</button>`:''}</div>`};
 const dfxS=(t,c)=>{const L=M.filter(m=>m[1]==c&&dfxOn(m)),n=L.filter(dfxCl).length,o={rd:0,ip:1,cl:2},k=m=>dfxCl(m)?'cl':dfxDone(m)?'rd':'ip';L.sort((a,b)=>o[k(a)]-o[k(b)]||(dfxV(b)/b[3])-(dfxV(a)/a[3]));return `<div class="dfx-h"><span>${t}</span><em>${n} / ${L.length}</em>${c=='Quotidienne'?`<u>⏳ <span id="dfx-t">${dfxT()}</span></u>`:''}</div>${L.map(dfxM).join('')}`};
-V.mis=()=>{const L=M.filter(dfxOn),rd=L.filter(m=>!dfxCl(m)&&dfxDone(m)).length,dl=L.filter(m=>m[1]=='Quotidienne'),dd=dl.filter(dfxCl).length,pct=dl.length?Math.round(dd/dl.length*100):0,z=qzS(),club=window.CLUBDATA?CLUBDATA.s:'ASSE';
-return `<div class="dfx-hero"><div class="dfx-ring" style="--p:${pct}"><b>${dd}/${dl.length}</b><small>du jour</small></div><div class="f"><h3>Défis</h3><p>${rd?'<b>'+rd+'</b> récompense'+(rd>1?'s':'')+' à récupérer':'Relève des défis pour gagner des pièces et des boosters'}</p><small>⏳ Nouveaux défis dans <span id="dfx-t2">${dfxT()}</span></small></div>${rd?`<button class="btn go dfx-all" data-a="claimall">🎁 Tout récupérer (${rd})</button>`:''}</div>`
+V.mis=()=>{return pgh('🎯','Défis','Relève des défis, gagne des pièces et des boosters')+dfxPage()};
+const dfxPage=()=>{const L=M.filter(dfxOn),rd=L.filter(m=>!dfxCl(m)&&dfxDone(m)).length,dl=L.filter(m=>m[1]=='Quotidienne'),dd=dl.filter(dfxCl).length,pct=dl.length?Math.round(dd/dl.length*100):0,z=qzS(),club=window.CLUBDATA?CLUBDATA.s:'ASSE';
+return `<div class="dfx-hero"><div class="dfx-ring" style="--p:${pct}"><b>${dd}/${dl.length}</b><small>du jour</small></div><div class="f"><p>${rd?'<b>'+rd+'</b> récompense'+(rd>1?'s':'')+' à récupérer':'Relève des défis pour gagner des pièces et des boosters'}</p><small>⏳ Nouveaux défis dans <span id="dfx-t2">${dfxT()}</span></small></div>${rd?`<button class="btn go dfx-all" data-a="claimall">🎁 Tout récupérer (${rd})</button>`:''}</div>`
 +(QZ.length>=3?`<div class="dfx-c"><span class="dfx-ci">🧠</span><div class="f"><b>Quiz ${club} du jour</b><small>${z.i>=3?'Terminé : '+z.ok+'/3 · reviens demain !':'3 questions · +30 🪙 par bonne réponse, et un booster Prestige si 3/3'}</small></div><button class="btn go" data-a="qzs" ${z.i>=3?'disabled':''}>${z.i?'Continuer':'Jouer'}</button></div>`:'')
 +`<div class="dfx-c"><span class="dfx-ci">⚔️</span><div class="f"><b>Duel de cartes</b><small>Ta meilleure carte affronte une carte au hasard · +30 🪙</small><div class="dfx-pips">${[0,1,2,3,4].map(i=>`<i class="${i<S.d.du?'on':''}"></i>`).join('')}</div></div><button class="btn" data-a="duel" ${S.d.du>=5?'disabled':''}>Duel</button></div>`
 +dfxS('Quotidiennes','Quotidienne')+dfxS('Historiques','Historique')+dfxS('Collector','Collector')};
@@ -1995,9 +2063,9 @@ A.qza=v=>{const z=qzS();if(z.i>=3)return;const qi=qzSet()[z.i],q=QZ[qi],ok=qzOpt
 function tuto(){if(S.tuto||S.op||uq())return;const W=(n,e,t,d)=>`<div class="wl2-i" style="--d:${n}"><i>${e}</i><div><b>${t}</b><small>${d}</small></div></div>`;openOv(`<div class="wl2"><div class="wl2-orb"><span>⚽</span><i></i><i></i></div><h3 class="wl2-t">Bienvenue !</h3><p class="wl2-s">Collectionne les légendes du foot</p><div class="wl2-l">${W(0,'📦','Ouvre des boosters','Un booster gratuit toutes les 10 minutes')}${W(1,'🗂️','Complète ta collection','Joueurs, entraîneurs et moments d’histoire')}${W(2,'🎯','Relève des défis','Quiz et cadeau du jour à gagner')}${W(3,'🏪','Échange au marché','Vends tes doublons, achète des boosters')}</div><p class="wl2-c">☁️ Connecte Google dans les Réglages pour sauvegarder ta progression.</p><button class="btn go wl2-b" data-a="tutoend">C’est parti !</button></div>`)}
 A.tutoend=()=>{S.tuto=1;S.nv=APPV;save();closeOv()};
 /* ===== v3.6 : « Quoi de neuf ? » (une seule fois par version, pas pour les nouveaux joueurs) ===== */
-const APPV='4.2';
+const APPV='4.3';
 function novo(){const L=(e,t,d)=>`<div class="wl2-i" style="--d:0"><i>${e}</i><div><b>${t}</b><small>${d}</small></div></div>`;
-openOv(`<div class="wl2"><h3 class="wl2-t" style="font-size:34px">Quoi de neuf ?</h3><p class="wl2-s">Les nouveautés de la version ${APPV}</p><div class="wl2-l">${L('🎯','Défis refaits','Nouveau design, progression claire et compte à rebours')}${L('🎁','Tout récupérer','Récupère toutes tes récompenses d’un seul appui')}${L('✨','9 nouveaux défis','Quiz, duels, albums, entraîneurs, collection…')}${L('🏪','Marché refait','Mets tes cartes en vente : tu choisis le prix et la durée')}</div><button class="btn go wl2-b" data-a="novoend">Super !</button></div>`)}
+openOv(`<div class="wl2"><h3 class="wl2-t" style="font-size:34px">Quoi de neuf ?</h3><p class="wl2-s">Les nouveautés de la version ${APPV}</p><div class="wl2-l">${L('🎨','Même style partout','Tous les onglets ont maintenant le même design')}${L('🎯','Défis refaits','Tout récupérer, compte à rebours, 9 nouveaux défis')}${L('⚙️','Réglages refaits','Des réglages clairs, rangés par thème')}${L('🏪','Marché','Mets tes cartes en vente au prix de ton choix')}</div><button class="btn go wl2-b" data-a="novoend">Super !</button></div>`)}
 A.novoend=()=>{S.nv=APPV;save();closeOv()};
 {let tries=0;const chk=()=>{if(tries++>6)return;if(!(S.tuto||S.op||uq()))return;if(S.nv===APPV)return;const o=$('#ov');if(o&&!o.hidden)return setTimeout(chk,3000);novo()};setTimeout(chk,2500)}
 
